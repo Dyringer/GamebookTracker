@@ -2,6 +2,9 @@
 
 A mobile-first tool for tracking progress through paragraph/gamebook-style games (choose-your-own-adventure books) as a node graph, built with [vis-network](https://visjs.github.io/vis-network/). Runs entirely offline in the browser — no backend, no build step required to use it.
 
+
+![Screenshot](asset/screen.png)
+
 ## Project layout
 
 ```
@@ -13,7 +16,8 @@ src/                 Development source (split into modules, edit these)
   vendor/             Third-party libraries (vis-network)
 dist/                 Production build output (generated, gitignored)
   game_tracker.html    Single self-contained HTML file — everything inlined
-build.js              Merges src/ into dist/game_tracker.html
+build.js              Merges src/ into dist/game_tracker.html, stamps version + commit hash
+VERSION                Current major.minor version (bump by hand)
 saves/                Example save files (.json)
 ```
 
@@ -39,7 +43,11 @@ docker run --rm -v "$(pwd)":/app -w /app node:20 node build.js
 
 ## Saving games
 
-The app manages multiple games from an in-app menu, autosaving each to the browser's `localStorage`. To back up or transfer a game, use the **Eksport (.json)** button inside a game to download a save file, and **Wczytaj (.json)** (or the "Load from file" option on the new-game menu) to import one back in as a new game.
+The app manages multiple games from an in-app menu, autosaving each to the browser's `localStorage`. To back up or transfer a game, use **⋮ → Export (.json)** on a game tile to download a save file, and **+ New game → Load from file (.json)** to import one back in as a new game.
+
+## Versioning
+
+The main menu shows a build stamp (`v<major.minor> · <commit hash>`) in the bottom corner. The version number comes from the `VERSION` file at the repo root — bump it by hand when you want it to change. The commit hash is read from git automatically at build time (`node build.js`); a `-dirty` suffix means the build was made with uncommitted changes. In `src/index.html` (dev mode, no build step), this always shows a static placeholder since there's no build step to stamp it.
 
 ## Language
 

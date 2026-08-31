@@ -102,6 +102,14 @@
         gap: 12px;
     }
 
+    .build-info {
+        margin-top: auto;
+        padding-top: 20px;
+        text-align: center;
+        font-size: var(--font-xs);
+        color: #555;
+    }
+
     .game-tile {
         position: relative;
         background: #1e1e1e;
