@@ -34,10 +34,6 @@ function getLocale() {
     return LOCALE_BY_LANG[currentLanguage] || LOCALE_BY_LANG[DEFAULT_LANGUAGE];
 }
 
-function getLanguage() {
-    return currentLanguage;
-}
-
 async function initLanguage() {
     const lang = await storageGet(LANGUAGE_KEY);
     if (lang && STRINGS[lang]) currentLanguage = lang;
