@@ -1,19 +1,3 @@
-function exportData() {
-    const title = document.getElementById('gameTitle').value.trim() || "gra_paragrafowa";
-    const exportObj = {
-        gameTitle: title,
-        playerItems: playerItems,
-        nodes: nodes.get(),
-        edges: edges.get(),
-        checkpoint: currentCheckpoint,
-        uiSettings: uiSettings,
-        layoutMode: layoutMode,
-        physicsConfig: physicsConfig
-    };
-
-    downloadJson(`${sanitizeFilename(title)}_save.json`, exportObj);
-}
-
 function loadGameState(content) {
     if (content.gameTitle) {
         document.getElementById('gameTitle').value = content.gameTitle;
@@ -62,22 +46,23 @@ function importData(event) {
 
     const fileReader = new FileReader();
 
-    fileReader.onload = function (e) {
+    fileReader.onload = async function (e) {
         try {
             const content = JSON.parse(e.target.result);
             if (!content || !Array.isArray(content.nodes) || !Array.isArray(content.edges)) {
                 throw new Error('Brak wymaganych pól "nodes"/"edges" w pliku.');
             }
-            loadGameState(content);
-            autosaveState();
+            const newId = await importGameFromSaveObject(content);
+            await switchToGame(newId);
+            showToast(t('toast.importedAsNewGame'));
         } catch (err) {
             console.error('Błąd wczytywania pliku:', err);
-            showToast('Nie udało się wczytać pliku — sprawdź, czy to poprawny zapis gry (.json).');
+            showToast(t('toast.importInvalidFile'));
         }
     };
 
     fileReader.onerror = function () {
-        showToast('Nie udało się odczytać pliku.');
+        showToast(t('toast.importReadError'));
     };
 
     fileReader.readAsText(file);

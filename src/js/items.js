@@ -5,7 +5,7 @@ function renderPlayerItems() {
         const div = document.createElement('div');
         div.className = 'item-row';
         div.innerHTML = `
-            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" placeholder="Nazwa..." oninput="updateItemName(${item.id}, this.value)">
+            <input type="text" value="${escapeHtmlAttr(item.name)}" placeholder="${t('panel.itemNamePlaceholder')}" oninput="updateItemName(${item.id}, this.value)">
             <div class="item-controls">
                 <button class="item-btn" onclick="adjustItemValue(${item.id}, -1)">-</button>
                 <span id="item-val-${item.id}" class="item-val">${item.value}</span>
@@ -17,7 +17,7 @@ function renderPlayerItems() {
     });
 }
 
-function addPlayerItem(name = 'Nowy przedmiot', value = 1) {
+function addPlayerItem(name = t('item.defaultNewItemName'), value = 1) {
     playerItems.push({ id: nextItemId++, name: name, value: value });
     renderPlayerItems();
     autosaveState();

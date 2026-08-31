@@ -1,30 +1,13 @@
-const AUTOSAVE_KEY = 'gamebook-tracker-autosave';
-
-const hasClaudeStorage = typeof window.storage !== 'undefined';
-
 async function storageGet(key) {
-    if (hasClaudeStorage) {
-        return window.storage.get(key, false);
-    }
-    const value = localStorage.getItem(key);
-    if (value === null) throw new Error('Klucz nie istnieje w localStorage.');
-    return { key, value, shared: false };
+    return localStorage.getItem(key);
 }
 
 async function storageSet(key, value) {
-    if (hasClaudeStorage) {
-        return window.storage.set(key, value, false);
-    }
     localStorage.setItem(key, value);
-    return { key, value, shared: false };
 }
 
 async function storageDelete(key) {
-    if (hasClaudeStorage) {
-        return window.storage.delete(key, false);
-    }
     localStorage.removeItem(key);
-    return { key, deleted: true, shared: false };
 }
 
 function showAutosaveIndicator() {
@@ -79,7 +62,10 @@ function debounce(fn, delay) {
 
 async function autosaveState() {
     try {
-        const title = document.getElementById('gameTitle').value.trim() || 'Moja Gra Paragrafowa';
+        const activeId = await getActiveGameId();
+        if (!activeId) return;
+
+        const title = document.getElementById('gameTitle').value.trim() || defaultGameTitle();
         const stateObj = {
             gameTitle: title,
             playerItems: playerItems,
@@ -90,8 +76,9 @@ async function autosaveState() {
             layoutMode: layoutMode,
             physicsConfig: physicsConfig
         };
-        const result = await storageSet(AUTOSAVE_KEY, JSON.stringify(stateObj));
-        if (result) showAutosaveIndicator();
+        await storageSet(gameSaveKey(activeId), JSON.stringify(stateObj));
+        showAutosaveIndicator();
+        await touchActiveGameRegistryEntry(activeId, stateObj);
     } catch (err) {
         console.warn('Autozapis niedostępny:', err);
     }
@@ -100,52 +87,19 @@ async function autosaveState() {
 const debouncedAutosave = debounce(autosaveState, 600);
 
 async function tryLoadAutosave() {
-    try {
-        const result = await storageGet(AUTOSAVE_KEY);
-        if (result && result.value) {
-            loadGameState(JSON.parse(result.value));
-            return true;
-        }
-    } catch (missingAutosaveError) {}
-    return false;
-}
+    const activeId = await getActiveGameId();
+    if (!activeId) return false;
 
-function resetGame() {
-    showConfirm('Na pewno zacząć nową grę? Obecny postęp w tej przeglądarce zostanie usunięty.', async () => {
-        try {
-            await storageDelete(AUTOSAVE_KEY);
-        } catch (err) {}
+    const value = await storageGet(gameSaveKey(activeId));
+    if (!value) return false;
 
-        nodes.clear();
-        edges.clear();
-        nodes.add(createStartNode());
-
-        playerItems = createDefaultPlayerItems();
-        nextItemId = 4;
-        document.getElementById('gameTitle').value = 'Moja Gra Paragrafowa';
-
-        currentCheckpoint = null;
-        renderCheckpointInfo();
-
-        uiSettings = createDefaultUiSettings();
-        applyUiSettings();
-
-        layoutMode = 'auto';
-        physicsConfig = createDefaultPhysicsConfig();
-        applyLayoutMode();
-        syncLayoutModeUI();
-
-        renderPlayerItems();
-        selectedNodeId = START_NODE_ID;
-        network.selectNodes([START_NODE_ID]);
-        updatePanel();
-        showToast('Rozpoczęto nową grę.');
-    });
+    loadGameState(JSON.parse(value));
+    return true;
 }
 
 function sanitizeFilename(title) {
     // Keeps ASCII letters, digits and Polish diacritics; everything else becomes "_".
-    return title.replace(/[^a-zA-Z0-9ąśćężźółŃĄŚĆĘŻŹÓŁ]/g, "_");
+    return title.replace(/[^a-zA-Z0-9ąśćężźółŃĄŚĆĘŻŹÓŁ]/g, '_');
 }
 
 function downloadJson(filename, data) {
@@ -153,8 +107,8 @@ function downloadJson(filename, data) {
     const url = URL.createObjectURL(blob);
 
     const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute("href", url);
-    downloadAnchor.setAttribute("download", filename);
+    downloadAnchor.setAttribute('href', url);
+    downloadAnchor.setAttribute('download', filename);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();

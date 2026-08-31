@@ -1,9 +1,10 @@
 if (typeof vis === 'undefined') {
     document.body.innerHTML =
         '<div style="padding:24px;color:#fff;font-family:system-ui,sans-serif;">' +
-        '⚠️ Nie udało się wczytać biblioteki <strong>vis-network</strong> (sprawdź połączenie internetowe).' +
+        '⚠️ Nie udało się wczytać biblioteki <strong>vis-network</strong> (sprawdź połączenie internetowe).<br>' +
+        '⚠️ Failed to load the <strong>vis-network</strong> library (check your internet connection).' +
         '</div>';
-    throw new Error('vis-network nie został załadowany — sprawdź połączenie z CDN.');
+    throw new Error('vis-network nie został załadowany / vis-network failed to load.');
 }
 const COLORS = {
     unexplored: { background: '#181818', border: '#2c2c2c' },
@@ -66,14 +67,14 @@ const NETWORK_OPTIONS = {
 };
 
 function createStartNode() {
-    return { id: START_NODE_ID, label: `${START_NODE_ID}\n[Start]`, status: 'start', color: COLORS.start, font: { color: FONT_BY_STATUS.start } };
+    return { id: START_NODE_ID, label: `${START_NODE_ID}\n[${t('node.label.start')}]`, status: 'start', color: COLORS.start, font: { color: FONT_BY_STATUS.start } };
 }
 
 function createDefaultPlayerItems() {
     return [
-        { id: 1, name: 'HP (Życie)', value: 10 },
-        { id: 2, name: 'Złoto', value: 0 },
-        { id: 3, name: 'Klucze', value: 0 }
+        { id: 1, name: t('item.defaultHp'), value: 10 },
+        { id: 2, name: t('item.defaultGold'), value: 0 },
+        { id: 3, name: t('item.defaultKeys'), value: 0 }
     ];
 }
 
@@ -88,11 +89,6 @@ const SPREAD_PRESETS = [
     { gravitationalConstant: -105, springLength: 150, springConstant: 0.12 },
     { gravitationalConstant: -125, springLength: 175, springConstant: 0.10 },
     { gravitationalConstant: -150, springLength: 200, springConstant: 0.08 }
-];
-
-const SPREAD_LABELS = [
-    'Bardzo zwarty', 'Zwarty', 'Ciasny', 'Umiarkowanie ciasny', 'Średni',
-    'Umiarkowanie luźny', 'Luźny', 'Rozrzucony', 'Bardzo rozrzucony', 'Maksymalnie rozrzucony'
 ];
 
 function resolveSpreadPreset(auto, level) {

@@ -3,12 +3,12 @@ function renderCheckpointInfo() {
     if (!el) return;
 
     if (!currentCheckpoint) {
-        el.textContent = 'Brak zapisanego checkpointu.';
+        el.textContent = t('panel.checkpointNone');
         return;
     }
 
-    const savedTime = new Date(currentCheckpoint.savedAt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-    el.textContent = `Checkpoint: Paragraf ${currentCheckpoint.nodeId} (zapisano ${savedTime})`;
+    const savedTime = new Date(currentCheckpoint.savedAt).toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' });
+    el.textContent = t('checkpoint.info', { id: currentCheckpoint.nodeId, time: savedTime });
 }
 
 function saveCheckpoint() {
@@ -19,16 +19,16 @@ function saveCheckpoint() {
     };
     renderCheckpointInfo();
     autosaveState();
-    showToast(`Checkpoint zapisany na paragrafie ${selectedNodeId}.`);
+    showToast(t('toast.checkpointSaved', { id: selectedNodeId }));
 }
 
 function loadCheckpoint() {
     if (!currentCheckpoint) {
-        showToast('Brak zapisanego checkpointu.');
+        showToast(t('toast.checkpointNone'));
         return;
     }
 
-    showConfirm(`Wrócić do checkpointu (Paragraf ${currentCheckpoint.nodeId})? Obecny stan ekwipunku zostanie zastąpiony.`, () => {
+    showConfirm(t('confirm.loadCheckpoint', { id: currentCheckpoint.nodeId }), () => {
         playerItems = currentCheckpoint.playerItems.map(item => ({ ...item }));
         nextItemId = playerItems.reduce((max, i) => Math.max(max, i.id || 0), 0) + 1;
         renderPlayerItems();
@@ -41,6 +41,6 @@ function loadCheckpoint() {
 
         updatePanel();
         autosaveState();
-        showToast(`Wrócono do checkpointu (Paragraf ${currentCheckpoint.nodeId}).`);
+        showToast(t('toast.checkpointLoaded', { id: currentCheckpoint.nodeId }));
     });
 }

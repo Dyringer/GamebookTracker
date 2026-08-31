@@ -54,14 +54,14 @@ function statsRow(label, value, warningIfPositive) {
 function renderStatsPanel() {
     const stats = computeGraphStats();
     const rows = [
-        statsRow('Liczba paragrafów', stats.totalParagraphs, false),
-        statsRow('Wygrane zakończenia', stats.successCount, false),
-        statsRow('Zgony', stats.deathCount, false),
-        statsRow('Specjalne', stats.specialCount, false),
-        statsRow('Najdalszy paragraf od startu (min. kroków)', stats.maxDepth, false),
-        statsRow('Średnia liczba wyjść na paragraf', stats.avgOutDegree.toFixed(1), false),
-        statsRow('Nieosiągalne paragrafy', stats.unreachableCount, true),
-        statsRow('Martwe końce (bez wyjść, nie oznaczone)', stats.deadEndCount, true)
+        statsRow(t('stats.totalParagraphs'), stats.totalParagraphs, false),
+        statsRow(t('stats.successEndings'), stats.successCount, false),
+        statsRow(t('stats.deaths'), stats.deathCount, false),
+        statsRow(t('stats.special'), stats.specialCount, false),
+        statsRow(t('stats.maxDepth'), stats.maxDepth, false),
+        statsRow(t('stats.avgOutDegree'), stats.avgOutDegree.toFixed(1), false),
+        statsRow(t('stats.unreachable'), stats.unreachableCount, true),
+        statsRow(t('stats.deadEnds'), stats.deadEndCount, true)
     ];
     document.getElementById('statsContent').innerHTML = rows.join('');
 }

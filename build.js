@@ -28,34 +28,33 @@ function main() {
         () => `<style>\n${read('css/style.css')}\n</style>`
     );
 
-    // Inline all js/*.js <script src="js/xxx.js"></script> tags, in the order they appear,
-    // concatenated into a single <script> block so they share one global scope (same as before the split).
-    const scriptTagPattern = /<script src="js\/([\w-]+)\.js"><\/script>/g;
-    const jsModules = [];
+    // Inline all local <script src="js/xxx.js"> / <script src="i18n/xxx.js"> tags, in the order
+    // they appear, concatenated into a single <script> block so they share one global scope
+    // (same as before the split). Order matters: i18n/js modules must stay in declaration order.
+    const scriptTagPattern = /<script src="((?:js|i18n)\/[\w-]+\.js)"><\/script>/g;
+    const modulePaths = [];
     let match;
     while ((match = scriptTagPattern.exec(html)) !== null) {
-        jsModules.push(match[1]);
+        modulePaths.push(match[1]);
     }
 
-    if (jsModules.length === 0) {
-        throw new Error('No js/*.js <script> tags found in src/index.html — nothing to merge.');
+    if (modulePaths.length === 0) {
+        throw new Error('No local <script> tags found in src/index.html — nothing to merge.');
     }
 
-    const mergedJs = jsModules
-        .map(name => read(`js/${name}.js`))
+    const mergedJs = modulePaths
+        .map(relPath => read(relPath))
         .join('\n');
 
-    // Replace the whole run of js/*.js script tags with one inlined <script> block.
-    const allTagsPattern = new RegExp(
-        `(<script src="js\\/[\\w-]+\\.js"><\\/script>\\s*)+`
-    );
+    // Replace the whole run of local script tags with one inlined <script> block.
+    const allTagsPattern = /(<script src="(?:js|i18n)\/[\w-]+\.js"><\/script>\s*)+/;
     html = html.replace(allTagsPattern, () => `<script>\n${mergedJs}\n</script>\n`);
 
     fs.mkdirSync(DIST_DIR, { recursive: true });
     fs.writeFileSync(OUTPUT_FILE, html, 'utf8');
 
     const sizeKb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-    console.log(`Built ${path.relative(__dirname, OUTPUT_FILE)} (${sizeKb} KB) from ${jsModules.length} JS modules.`);
+    console.log(`Built ${path.relative(__dirname, OUTPUT_FILE)} (${sizeKb} KB) from ${modulePaths.length} JS modules.`);
 }
 
 main();

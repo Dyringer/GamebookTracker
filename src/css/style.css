@@ -70,6 +70,132 @@
         line-height: 1.4;
     }
 
+    .graph-screen {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        position: relative;
+    }
+
+    .menu-screen {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        padding: 20px;
+        padding-top: max(20px, env(safe-area-inset-top));
+        overflow-y: auto;
+    }
+
+    .menu-header h1 {
+        font-size: var(--font-xl);
+        margin-bottom: 16px;
+        color: #fff;
+    }
+
+    .game-menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .game-tile {
+        position: relative;
+        background: #1e1e1e;
+        border: 1px solid #333;
+        border-radius: 10px;
+        padding: 14px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-height: 100px;
+    }
+    .game-tile:active { opacity: 0.8; }
+
+    .game-tile-title {
+        font-size: var(--font-md);
+        font-weight: 600;
+        color: #fff;
+        padding-right: 20px;
+        word-break: break-word;
+    }
+
+    .game-tile-meta {
+        font-size: var(--font-xs);
+        color: #999;
+    }
+
+    .game-tile-stats {
+        font-size: var(--font-sm);
+        color: #ccc;
+        margin-top: auto;
+    }
+
+    .tile-menu-btn {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        background: transparent;
+        padding: 4px 8px;
+        font-size: var(--font-lg);
+        line-height: 1;
+    }
+
+    .game-tile-new {
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed #444;
+        background: transparent;
+    }
+    .game-tile-new-icon {
+        font-size: 2rem;
+        color: #666;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .tile-actions-popover {
+        position: fixed;
+        z-index: 200;
+        background: #2a2a2a;
+        border: 1px solid #444;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-width: 160px;
+    }
+    .tile-actions-popover button {
+        background: transparent;
+        border-radius: 0;
+        text-align: left;
+        padding: 10px 14px;
+        font-weight: 400;
+    }
+    .tile-actions-popover button:hover,
+    .tile-actions-popover button:active {
+        background: #383838;
+        opacity: 1;
+    }
+
+    #gameNameInput {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    #menuBtn {
+        background: transparent;
+        border-radius: 8px;
+        pointer-events: auto;
+        font-size: var(--font-lg);
+        padding: 6px 10px;
+    }
+
     .network-wrapper {
         position: relative;
         flex: 1 1 auto;
@@ -261,20 +387,6 @@
         gap: 8px;
         margin-top: 4px;
     }
-
-    .save-section {
-        background: #16281f;
-        border: 1px solid #2e5c3a;
-        border-radius: 8px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 4px;
-    }
-    .file-buttons { display: flex; gap: 6px; }
-    .file-buttons button { flex: 1; font-size: var(--font-sm); padding: 8px; background: #37474f; }
-    .file-buttons .btn-reset { background: #4e342e; }
 
     .dice-section {
         background: #241a2e;

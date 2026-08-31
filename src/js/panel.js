@@ -93,34 +93,34 @@ function renderStatusBadge(status, node) {
 
     switch (status) {
         case 'success':
-            badge.innerText = 'Wygrana 🎉';
+            badge.innerText = t('status.badge.success');
             badge.style.background = '#2e7d32';
             badge.style.color = '#fff';
             break;
         case 'death':
-            badge.innerText = 'Śmierć 💀';
+            badge.innerText = t('status.badge.death');
             badge.style.background = '#c62828';
             badge.style.color = '#fff';
             break;
         case 'special':
-            badge.innerText = 'Specjalny ⭐️';
+            badge.innerText = t('status.badge.special');
             badge.style.background = '#fbc02d';
             badge.style.color = '#000';
             commentBox.style.display = 'block';
             commentInput.value = node.comment || '';
             break;
         case 'start':
-            badge.innerText = 'Start';
+            badge.innerText = t('status.badge.start');
             badge.style.background = '#0288d1';
             badge.style.color = '#fff';
             break;
         case 'explored':
-            badge.innerText = 'Zbadany';
+            badge.innerText = t('status.badge.explored');
             badge.style.background = '#424242';
             badge.style.color = '#fff';
             break;
         default:
-            badge.innerText = 'Niezbadany';
+            badge.innerText = t('status.badge.unexplored');
             badge.style.background = '#181818';
             badge.style.color = '#666';
     }
@@ -142,7 +142,7 @@ function addChoiceInput(value = '') {
     const container = document.getElementById('choicesContainer');
     const div = document.createElement('div');
     div.className = 'choice-row';
-    div.innerHTML = `<input type="number" pattern="[0-9]*" inputmode="numeric" placeholder="Nr paragrafu" class="target-node" value="${value}">
+    div.innerHTML = `<input type="number" pattern="[0-9]*" inputmode="numeric" placeholder="${t('panel.choiceTargetPlaceholder')}" class="target-node" value="${value}">
                       <button onclick="this.parentElement.remove()">✕</button>`;
     container.appendChild(div);
 }
@@ -158,27 +158,21 @@ function setStatus(status) {
     if (!node) return;
 
     if (selectedNodeId === START_NODE_ID && status !== 'normal') {
-        showToast('Paragraf startowy zawsze pozostaje "Start" — nie można zmienić jego statusu.');
+        showToast(t('toast.startNodeStatusLocked'));
         return;
     }
 
     let finalStatus = status;
     let comment = '';
-    let labelText = String(selectedNodeId);
 
-    if (status === 'success') {
-        labelText = `${selectedNodeId}\n[Wygrana 🎉]`;
-    } else if (status === 'death') {
-        labelText = `${selectedNodeId}\n[Śmierć 💀]`;
-    } else if (status === 'special') {
-        comment = document.getElementById('specialComment').value || 'Specjalny';
-        labelText = `${selectedNodeId}\n[${comment}]`;
-    } else if (selectedNodeId === START_NODE_ID) {
-        finalStatus = 'start';
-        labelText = `${START_NODE_ID}\n[Start]`;
-    } else {
-        finalStatus = 'explored';
+    if (status === 'special') {
+        comment = document.getElementById('specialComment').value || t('status.special.defaultComment');
+    } else if (status !== 'success' && status !== 'death') {
+        finalStatus = (selectedNodeId === START_NODE_ID) ? 'start' : 'explored';
     }
+
+    const bracketText = statusLabelForNode(finalStatus, comment);
+    const labelText = bracketText ? `${selectedNodeId}\n[${bracketText}]` : String(selectedNodeId);
 
     nodes.update({
         id: selectedNodeId,

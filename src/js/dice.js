@@ -2,10 +2,11 @@ let diceRollInProgress = false;
 
 function renderDiceRoll(sides, count, rolls, total) {
     const resultEl = document.getElementById('diceResult');
+    const prefix = t('panel.dicePrefix');
     if (count === 1) {
-        resultEl.innerHTML = `🎲 k${sides}: <span class="dice-total">${total}</span>`;
+        resultEl.innerHTML = `🎲 ${prefix}${sides}: <span class="dice-total">${total}</span>`;
     } else {
-        resultEl.innerHTML = `🎲 ${count}k${sides}: ${rolls.join(' + ')} = <span class="dice-total">${total}</span>`;
+        resultEl.innerHTML = `🎲 ${count}${prefix}${sides}: ${rolls.join(' + ')} = <span class="dice-total">${total}</span>`;
     }
 }
 

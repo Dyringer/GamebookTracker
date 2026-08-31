@@ -102,7 +102,7 @@ function syncLayoutModeUI() {
     document.getElementById('layoutConfigManual').style.display = layoutMode === 'manual' ? 'flex' : 'none';
 
     document.getElementById('optSpreadLevel').value = physicsConfig.auto.spreadLevel;
-    document.getElementById('spreadOut').textContent = SPREAD_LABELS[physicsConfig.auto.spreadLevel - 1];
+    document.getElementById('spreadOut').textContent = t(`spread.${physicsConfig.auto.spreadLevel}`);
     document.getElementById('optCentralGravity').value = physicsConfig.auto.centralGravity;
     document.getElementById('cgOut').textContent = physicsConfig.auto.centralGravity;
 
@@ -134,7 +134,7 @@ function setLayoutMode(mode) {
 function updateSpreadLevel(value) {
     const level = parseInt(value);
     applySpreadPreset(level);
-    document.getElementById('spreadOut').textContent = SPREAD_LABELS[level - 1];
+    document.getElementById('spreadOut').textContent = t(`spread.${level}`);
     applyLayoutMode();
     debouncedAutosave();
 }

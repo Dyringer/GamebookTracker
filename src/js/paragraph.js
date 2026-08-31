@@ -54,7 +54,7 @@ function saveParagraph() {
 
 function deleteSelectedNode() {
     if (selectedNodeId === START_NODE_ID) {
-        showToast("Nie możesz usunąć węzła startowego.");
+        showToast(t('toast.cannotDeleteStartNode'));
         return;
     }
 
@@ -83,6 +83,6 @@ function searchParagraph() {
         network.focus(selectedNodeId, { scale: 1.0, animation: { duration: 500, easingFunction: 'easeInOutQuad' } });
         updatePanel();
     } else {
-        showToast(`Paragraf ${targetId} nie istnieje na mapie.`);
+        showToast(t('toast.paragraphNotFound', { id: targetId }));
     }
 }

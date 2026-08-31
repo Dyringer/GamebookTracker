@@ -3,239 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Gamebook Graph Tracker Mobile</title>
+<title data-i18n="app.title">Gamebook Graph Tracker Mobile</title>
 <script src="vendor/vis-network.js"></script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<div id="menuScreen" class="menu-screen" style="display:none;">
+    <div class="menu-header">
+        <h1 data-i18n="menu.title">Twoje gry</h1>
+    </div>
+    <div id="gameMenuGrid" class="game-menu-grid"></div>
+    <input type="file" id="importFileMenu" accept="application/json" onchange="importData(event)" style="display:none;">
+</div>
+
+<div id="graphScreen" class="graph-screen" style="display:none;">
+
 <div id="top-bar">
-    <div id="stats-overlay" onclick="openStatsPanel()" role="button" title="Pokaż pełne statystyki">
+    <div id="stats-overlay" onclick="openStatsPanel()" role="button" data-i18n-title="topbar.statsTitle" title="Pokaż pełne statystyki">
         <div class="stat-item">
             <span class="dot dot-explored"></span>
-            Przeczytane: <strong id="cnt-explored">1</strong>
+            <span data-i18n="topbar.explored">Przeczytane:</span> <strong id="cnt-explored">1</strong>
         </div>
         <div class="stat-item">
             <span class="dot dot-unexplored"></span>
-            Niezbadane: <strong id="cnt-unexplored">0</strong>
+            <span data-i18n="topbar.unexplored">Niezbadane:</span> <strong id="cnt-unexplored">0</strong>
         </div>
     </div>
 
     <div class="top-bar-right">
         <div id="search-box">
-            <input type="number" id="searchInput" placeholder="Szukaj..." pattern="[0-9]*" inputmode="numeric"
+            <input type="number" id="searchInput" data-i18n-placeholder="topbar.searchPlaceholder" placeholder="Szukaj..." pattern="[0-9]*" inputmode="numeric"
                    onkeydown="if(event.key==='Enter') searchParagraph()">
-            <button onclick="searchParagraph()">Szukaj</button>
+            <button data-i18n="topbar.searchBtn" onclick="searchParagraph()">Szukaj</button>
         </div>
-        <button id="optionsBtn" onclick="openOptionsPanel()" title="Opcje widoku">⚙️</button>
+        <button id="menuBtn" onclick="backToMenu()" data-i18n-title="topbar.backToMenuTitle" title="Powrót do listy gier">🗂️</button>
+        <button id="optionsBtn" onclick="openOptionsPanel()" data-i18n-title="topbar.optionsTitle" title="Opcje widoku">⚙️</button>
     </div>
 </div>
 
 <div class="network-wrapper">
     <div id="network"></div>
-    <button id="fitViewBtn" onclick="fitGraphView()" title="Dopasuj widok">🎯</button>
+    <button id="fitViewBtn" onclick="fitGraphView()" data-i18n-title="topbar.fitViewTitle" title="Dopasuj widok">🎯</button>
 </div>
 
 <div id="panel">
 
     <div class="form-group title-group">
-        <input type="text" id="gameTitle" class="game-title-input" value="Moja Gra Paragrafowa" placeholder="Nazwa gry..." oninput="debouncedAutosave()">
-        <span id="autosaveIndicator" class="autosave-indicator">💾 Zapisano w przeglądarce</span>
+        <input type="text" id="gameTitle" class="game-title-input" value="Moja Gra Paragrafowa" data-i18n-placeholder="panel.gameTitlePlaceholder" placeholder="Nazwa gry..." oninput="debouncedAutosave()">
+        <span id="autosaveIndicator" class="autosave-indicator" data-i18n="panel.autosaveIndicator">💾 Zapisano w przeglądarce</span>
     </div>
 
     <div class="header-row">
-        <h2>Paragraf: <span id="selectedNodeLabel" class="paragraph-number">1</span></h2>
+        <h2><span data-i18n="panel.paragraphLabel">Paragraf:</span> <span id="selectedNodeLabel" class="paragraph-number">1</span></h2>
         <span id="nodeStatusBadge" class="status-badge">Zwykły</span>
     </div>
 
     <div class="form-group">
-        <label>Status paragrafu:</label>
+        <label data-i18n="panel.statusLabel">Status paragrafu:</label>
         <div class="status-buttons">
-            <button class="btn-normal"  onclick="setStatus('normal')">Zwykły</button>
-            <button class="btn-success" onclick="setStatus('success')">Wygrana</button>
-            <button class="btn-death"   onclick="setStatus('death')">Śmierć</button>
-            <button class="btn-special" onclick="setStatus('special')">Specjalny</button>
+            <button class="btn-normal"  onclick="setStatus('normal')" data-i18n="status.button.normal">Zwykły</button>
+            <button class="btn-success" onclick="setStatus('success')" data-i18n="status.button.success">Wygrana</button>
+            <button class="btn-death"   onclick="setStatus('death')" data-i18n="status.button.death">Śmierć</button>
+            <button class="btn-special" onclick="setStatus('special')" data-i18n="status.button.special">Specjalny</button>
             <div class="branch-color-wrap" id="branchColorWrap">
-                <input type="color" id="branchColorInput" class="branch-color-swatch" value="#ff6b6b" oninput="updateBranchColor(this.value)" title="Kolor gałęzi — przekazywany na kolejne paragrafy">
-                <button type="button" id="branchColorClearBtn" class="branch-color-clear" onclick="clearBranchColor()" title="Usuń kolor gałęzi" style="display:none;">×</button>
+                <input type="color" id="branchColorInput" class="branch-color-swatch" value="#ff6b6b" oninput="updateBranchColor(this.value)" data-i18n-title="panel.branchColorTitle" title="Kolor gałęzi — przekazywany na kolejne paragrafy">
+                <button type="button" id="branchColorClearBtn" class="branch-color-clear" onclick="clearBranchColor()" data-i18n-title="panel.branchColorClearTitle" title="Usuń kolor gałęzi" style="display:none;">×</button>
             </div>
         </div>
         <div id="commentBox">
-            <input type="text" id="specialComment" placeholder="Komentarz (np. Otrzymujesz miecz)" oninput="updateCommentPreview()">
+            <input type="text" id="specialComment" data-i18n-placeholder="panel.commentPlaceholder" placeholder="Komentarz (np. Otrzymujesz miecz)" oninput="updateCommentPreview()">
         </div>
     </div>
 
     <div class="form-group">
-        <label>Wyjścia z tego paragrafu:</label>
+        <label data-i18n="panel.choicesLabel">Wyjścia z tego paragrafu:</label>
         <div id="choicesContainer"></div>
-        <button class="btn-add" onclick="addChoiceInput()">+ Dodaj kolejny wybór</button>
+        <button class="btn-add" onclick="addChoiceInput()" data-i18n="panel.addChoice">+ Dodaj kolejny wybór</button>
     </div>
 
     <div class="form-group" id="nodeLevelSection" style="display:none;">
-        <label>Poziom w hierarchii (kolumna)</label>
+        <label data-i18n="panel.nodeLevelLabel">Poziom w hierarchii (kolumna)</label>
         <div class="level-override-row">
             <input type="number" id="nodeLevelInput" placeholder="auto" oninput="updateNodeLevel(this.value)">
-            <button type="button" onclick="clearNodeLevel()">Auto</button>
+            <button type="button" onclick="clearNodeLevel()" data-i18n="panel.nodeLevelAuto">Auto</button>
         </div>
-        <span class="level-hint">Zostaw puste dla automatycznego poziomu. Ustaw ręcznie np. dla pierwszego paragrafu równoległej gałęzi, żeby wyrównać ją do innej.</span>
+        <span class="level-hint" data-i18n="panel.nodeLevelHint">Zostaw puste dla automatycznego poziomu. Ustaw ręcznie np. dla pierwszego paragrafu równoległej gałęzi, żeby wyrównać ją do innej.</span>
     </div>
 
     <div class="actions-grid">
-        <button class="btn-primary" onclick="saveParagraph()">Zapisz wybory</button>
-        <button class="btn-death" style="background:#b71c1c;" onclick="deleteSelectedNode()">Usuń paragraf</button>
+        <button class="btn-primary" onclick="saveParagraph()" data-i18n="panel.saveParagraph">Zapisz wybory</button>
+        <button class="btn-death" style="background:#b71c1c;" onclick="deleteSelectedNode()" data-i18n="panel.deleteParagraph">Usuń paragraf</button>
     </div>
 
     <div class="note-section" id="noteSection">
-        <label>Notatka / treść paragrafu (opcjonalnie)</label>
-        <textarea id="paragraphNote" class="paragraph-note" rows="4" placeholder="Wklej tu treść paragrafu..." oninput="updateParagraphNote(this.value)"></textarea>
+        <label data-i18n="panel.noteLabel">Notatka / treść paragrafu (opcjonalnie)</label>
+        <textarea id="paragraphNote" class="paragraph-note" rows="4" data-i18n-placeholder="panel.notePlaceholder" placeholder="Wklej tu treść paragrafu..." oninput="updateParagraphNote(this.value)"></textarea>
     </div>
 
     <div class="player-stats-section" id="inventorySection">
         <div class="section-header">
-            <label>Statystyki & Ekwipunek</label>
-            <button class="btn-small-add" onclick="addPlayerItem()">+ Dodaj</button>
+            <label data-i18n="panel.inventoryLabel">Statystyki & Ekwipunek</label>
+            <button class="btn-small-add" onclick="addPlayerItem()" data-i18n="panel.addItem">+ Dodaj</button>
         </div>
         <div id="playerItemsContainer"></div>
     </div>
 
     <div class="checkpoint-section" id="checkpointSection">
-        <label>Punkt zapisu (checkpoint)</label>
-        <div id="checkpointInfo" class="checkpoint-info">Brak zapisanego checkpointu.</div>
+        <label data-i18n="panel.checkpointLabel">Punkt zapisu (checkpoint)</label>
+        <div id="checkpointInfo" class="checkpoint-info" data-i18n="panel.checkpointNone">Brak zapisanego checkpointu.</div>
         <div class="checkpoint-actions">
-            <button class="btn-checkpoint-save" onclick="saveCheckpoint()">💾 Zapisz tutaj</button>
-            <button class="btn-checkpoint-load" onclick="loadCheckpoint()">↩️ Wróć do checkpointu</button>
-        </div>
-    </div>
-
-    <div class="save-section" id="saveSection">
-        <label>Zapis gry</label>
-        <div class="file-buttons">
-            <button onclick="exportData()">Eksport (.json)</button>
-            <button onclick="document.getElementById('importFile').click()">Wczytaj (.json)</button>
-            <button class="btn-reset" onclick="resetGame()">🗑️ Nowa gra</button>
-            <input type="file" id="importFile" onchange="importData(event)" style="display:none;">
+            <button class="btn-checkpoint-save" onclick="saveCheckpoint()" data-i18n="panel.checkpointSave">💾 Zapisz tutaj</button>
+            <button class="btn-checkpoint-load" onclick="loadCheckpoint()" data-i18n="panel.checkpointLoad">↩️ Wróć do checkpointu</button>
         </div>
     </div>
 
     <div class="dice-section" id="diceSection">
         <div class="section-header">
-            <label>Kostki do gry</label>
+            <label data-i18n="panel.diceLabel">Kostki do gry</label>
             <div class="dice-count-control">
-                <span>Liczba kostek:</span>
+                <span data-i18n="panel.diceCountLabel">Liczba kostek:</span>
                 <input type="number" id="diceCount" min="1" max="10" value="1">
             </div>
         </div>
         <div class="dice-buttons">
-            <button class="btn-dice" onclick="rollDice(4)">k4</button>
-            <button class="btn-dice" onclick="rollDice(6)">k6</button>
-            <button class="btn-dice" onclick="rollDice(8)">k8</button>
-            <button class="btn-dice" onclick="rollDice(10)">k10</button>
-            <button class="btn-dice" onclick="rollDice(12)">k12</button>
-            <button class="btn-dice" onclick="rollDice(20)">k20</button>
+            <button class="btn-dice" onclick="rollDice(4)" data-dice-sides="4"></button>
+            <button class="btn-dice" onclick="rollDice(6)" data-dice-sides="6"></button>
+            <button class="btn-dice" onclick="rollDice(8)" data-dice-sides="8"></button>
+            <button class="btn-dice" onclick="rollDice(10)" data-dice-sides="10"></button>
+            <button class="btn-dice" onclick="rollDice(12)" data-dice-sides="12"></button>
+            <button class="btn-dice" onclick="rollDice(20)" data-dice-sides="20"></button>
         </div>
-        <div id="diceResult" class="dice-result">Wybierz kostkę, aby rzucić.</div>
+        <div id="diceResult" class="dice-result" data-i18n="panel.diceChooseHint">Wybierz kostkę, aby rzucić.</div>
     </div>
 
-</div>
-
-
-<div id="modalOverlay" class="modal-overlay" style="display:none;">
-    <div class="modal-box">
-        <p id="modalMessage"></p>
-        <div class="modal-actions">
-            <button id="modalCancelBtn" class="btn-normal">Anuluj</button>
-            <button id="modalConfirmBtn" class="btn-death">Potwierdź</button>
-        </div>
-    </div>
 </div>
 
 <div id="optionsOverlay" class="modal-overlay options-overlay" style="display:none;">
     <div class="modal-box options-box">
         <div class="options-header">
-            <span class="options-header-title">Ustawienia</span>
-            <button class="options-close-btn" onclick="closeOptionsPanel()" aria-label="Zamknij">✕</button>
+            <span class="options-header-title" data-i18n="options.title">Ustawienia</span>
+            <button class="options-close-btn" onclick="closeOptionsPanel()" data-i18n-title="options.close" aria-label="Zamknij">✕</button>
         </div>
 
-        <label class="options-title">Widoczne elementy panelu</label>
         <div class="options-list">
-            <label class="option-row">
-                <input type="checkbox" id="optShowNote" onchange="updateUiSetting('showNote', this.checked)">
-                Notatka do paragrafu
-            </label>
-            <label class="option-row">
-                <input type="checkbox" id="optShowInventory" onchange="updateUiSetting('showInventory', this.checked)">
-                Statystyki i ekwipunek
-            </label>
-            <label class="option-row">
-                <input type="checkbox" id="optShowCheckpoint" onchange="updateUiSetting('showCheckpoint', this.checked)">
-                Punkt zapisu (checkpoint)
-            </label>
-            <label class="option-row">
-                <input type="checkbox" id="optShowDice" onchange="updateUiSetting('showDice', this.checked)">
-                Kostki do gry
+            <label class="option-row option-row-inline">
+                <span data-i18n="options.languageTitle">Język / Language</span>
+                <select id="languageSelect" onchange="setLanguage(this.value)">
+                    <option value="pl">Polski</option>
+                    <option value="en">English</option>
+                </select>
             </label>
         </div>
 
         <hr class="options-separator">
 
-        <label class="options-title">Rozmieszczenie grafu</label>
+        <label class="options-title" data-i18n="options.panelVisibilityTitle">Widoczne elementy panelu</label>
+        <div class="options-list">
+            <label class="option-row">
+                <input type="checkbox" id="optShowNote" onchange="updateUiSetting('showNote', this.checked)">
+                <span data-i18n="options.showNote">Notatka do paragrafu</span>
+            </label>
+            <label class="option-row">
+                <input type="checkbox" id="optShowInventory" onchange="updateUiSetting('showInventory', this.checked)">
+                <span data-i18n="options.showInventory">Statystyki i ekwipunek</span>
+            </label>
+            <label class="option-row">
+                <input type="checkbox" id="optShowCheckpoint" onchange="updateUiSetting('showCheckpoint', this.checked)">
+                <span data-i18n="options.showCheckpoint">Punkt zapisu (checkpoint)</span>
+            </label>
+            <label class="option-row">
+                <input type="checkbox" id="optShowDice" onchange="updateUiSetting('showDice', this.checked)">
+                <span data-i18n="options.showDice">Kostki do gry</span>
+            </label>
+        </div>
+
+        <hr class="options-separator">
+
+        <label class="options-title" data-i18n="options.graphLayoutTitle">Rozmieszczenie grafu</label>
         <div class="options-list">
             <label class="option-row option-row-inline">
-                <span>Sposób układania</span>
+                <span data-i18n="options.layoutModeLabel">Sposób układania</span>
                 <select id="layoutModeSelect" onchange="setLayoutMode(this.value)">
-                    <option value="auto">Automatyczny (fizyka)</option>
-                    <option value="hierarchical">Hierarchiczny (od startu w prawo)</option>
-                    <option value="manual">Ręczny</option>
+                    <option value="auto" data-i18n="options.layoutModeAuto">Automatyczny (fizyka)</option>
+                    <option value="hierarchical" data-i18n="options.layoutModeHierarchical">Hierarchiczny (od startu w prawo)</option>
+                    <option value="manual" data-i18n="options.layoutModeManual">Ręczny</option>
                 </select>
             </label>
         </div>
 
         <div id="layoutConfigAuto" class="layout-config-panel">
             <div class="slider-row">
-                <div class="slider-row-header"><span>Rozrzucenie grafu</span><span id="spreadOut"></span></div>
+                <div class="slider-row-header"><span data-i18n="options.spreadLabel">Rozrzucenie grafu</span><span id="spreadOut"></span></div>
                 <input type="range" id="optSpreadLevel" min="1" max="10" step="1" oninput="updateSpreadLevel(this.value)">
-                <span class="level-hint">Od ciasnego skupiska (1) po szeroko rozrzucony graf (10). Ustawia razem odpychanie, długość i sztywność krawędzi w sprawdzonej proporcji.</span>
+                <span class="level-hint" data-i18n="options.spreadHint">Od ciasnego skupiska (1) po szeroko rozrzucony graf (10). Ustawia razem odpychanie, długość i sztywność krawędzi w sprawdzonej proporcji.</span>
             </div>
             <div class="slider-row">
-                <div class="slider-row-header"><span>Grawitacja centralna</span><span id="cgOut"></span></div>
+                <div class="slider-row-header"><span data-i18n="options.centralGravityLabel">Grawitacja centralna</span><span id="cgOut"></span></div>
                 <input type="range" id="optCentralGravity" min="0" max="0.05" step="0.001" oninput="updateCentralGravity(this.value)">
-                <span class="level-hint">Ciągnie WSZYSTKO do jednego punktu na środku, niezależnie od odległości. Wysoka wartość = graf zwija się w kulkę.</span>
+                <span class="level-hint" data-i18n="options.centralGravityHint">Ciągnie WSZYSTKO do jednego punktu na środku, niezależnie od odległości. Wysoka wartość = graf zwija się w kulkę.</span>
             </div>
         </div>
 
         <div id="layoutConfigHierarchical" class="layout-config-panel" style="display:none;">
             <label class="option-row option-row-inline">
-                <span>Kierunek</span>
+                <span data-i18n="options.directionLabel">Kierunek</span>
                 <select id="optDirection" onchange="updateHierarchicalDirection(this.value)">
-                    <option value="LR">Lewo → Prawo</option>
-                    <option value="UD">Góra → Dół</option>
+                    <option value="LR" data-i18n="options.directionLR">Lewo → Prawo</option>
+                    <option value="UD" data-i18n="options.directionUD">Góra → Dół</option>
                 </select>
             </label>
             <label class="option-row option-row-inline">
-                <span>Sortowanie</span>
+                <span data-i18n="options.sortMethodLabel">Sortowanie</span>
                 <select id="optSortMethod" onchange="updateHierarchicalSortMethod(this.value)">
-                    <option value="directed">Wg kierunku krawędzi</option>
-                    <option value="hubsize">Wg liczby połączeń</option>
+                    <option value="directed" data-i18n="options.sortMethodDirected">Wg kierunku krawędzi</option>
+                    <option value="hubsize" data-i18n="options.sortMethodHubsize">Wg liczby połączeń</option>
                 </select>
             </label>
             <div class="slider-row">
-                <div class="slider-row-header"><span>Odstęp poziomów</span><span id="lsOut"></span></div>
+                <div class="slider-row-header"><span data-i18n="options.levelSeparationLabel">Odstęp poziomów</span><span id="lsOut"></span></div>
                 <input type="range" id="optLevelSeparation" min="50" max="300" step="10" oninput="updateLevelSeparation(this.value)">
             </div>
             <div class="slider-row">
-                <div class="slider-row-header"><span>Odstęp węzłów</span><span id="nsOut"></span></div>
+                <div class="slider-row-header"><span data-i18n="options.nodeSpacingLabel">Odstęp węzłów</span><span id="nsOut"></span></div>
                 <input type="range" id="optNodeSpacing" min="50" max="300" step="10" oninput="updateNodeSpacing(this.value)">
             </div>
         </div>
 
         <div id="layoutConfigManual" class="layout-config-panel" style="display:none;">
             <div class="slider-row">
-                <div class="slider-row-header"><span>Rozmiar siatki</span><span id="grOut"></span></div>
+                <div class="slider-row-header"><span data-i18n="options.gridSizeLabel">Rozmiar siatki</span><span id="grOut"></span></div>
                 <input type="range" id="optGridSize" min="10" max="200" step="5" oninput="updateGridSizeConfig(this.value)">
             </div>
             <label class="option-row">
                 <input type="checkbox" id="optAvoidOverlap" onchange="updateAvoidOverlap(this.checked)">
-                Unikaj nakładania nowych węzłów
+                <span data-i18n="options.avoidOverlap">Unikaj nakładania nowych węzłów</span>
             </label>
         </div>
     </div>
@@ -244,16 +246,42 @@
 <div id="statsOverlay" class="modal-overlay" style="display:none;" onclick="if (event.target === this) closeStatsPanel()">
     <div class="modal-box">
         <div class="options-header">
-            <span class="options-header-title">Statystyki</span>
-            <button class="options-close-btn" onclick="closeStatsPanel()" aria-label="Zamknij">✕</button>
+            <span class="options-header-title" data-i18n="stats.title">Statystyki</span>
+            <button class="options-close-btn" onclick="closeStatsPanel()" data-i18n-title="options.close" aria-label="Zamknij">✕</button>
         </div>
         <div id="statsContent" class="stats-content"></div>
     </div>
 </div>
 
+</div>
+
+<div id="modalOverlay" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <p id="modalMessage"></p>
+        <div class="modal-actions">
+            <button id="modalCancelBtn" class="btn-normal" data-i18n="modal.cancel">Anuluj</button>
+            <button id="modalConfirmBtn" class="btn-death" data-i18n="modal.confirm">Potwierdź</button>
+        </div>
+    </div>
+</div>
+
+<div id="gameNameOverlay" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <p id="gameNamePromptTitle">Nazwa gry</p>
+        <input type="text" id="gameNameInput" data-i18n-placeholder="menu.gameNamePlaceholder" placeholder="Nazwa gry..." maxlength="60">
+        <div class="modal-actions">
+            <button id="gameNameCancelBtn" class="btn-normal" data-i18n="modal.cancel">Anuluj</button>
+            <button id="gameNameConfirmBtn" class="btn-primary" data-i18n="modal.ok">OK</button>
+        </div>
+    </div>
+</div>
 
 <div id="toast" class="toast" style="display:none;"></div>
 
+<script src="i18n/pl.js"></script>
+<script src="i18n/en.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/state.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/panel.js"></script>
@@ -262,9 +290,10 @@
 <script src="js/stats.js"></script>
 <script src="js/checkpoint.js"></script>
 <script src="js/items.js"></script>
-<script src="js/storage.js"></script>
 <script src="js/io.js"></script>
 <script src="js/dice.js"></script>
+<script src="js/games.js"></script>
+<script src="js/menu.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
