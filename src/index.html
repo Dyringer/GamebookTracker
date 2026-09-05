@@ -110,15 +110,6 @@
         <div id="playerItemsContainer"></div>
     </div>
 
-    <div class="checkpoint-section" id="checkpointSection">
-        <label data-i18n="panel.checkpointLabel">Punkt zapisu (checkpoint)</label>
-        <div id="checkpointInfo" class="checkpoint-info" data-i18n="panel.checkpointNone">Brak zapisanego checkpointu.</div>
-        <div class="checkpoint-actions">
-            <button class="btn-checkpoint-save" onclick="saveCheckpoint()" data-i18n="panel.checkpointSave">💾 Zapisz tutaj</button>
-            <button class="btn-checkpoint-load" onclick="loadCheckpoint()" data-i18n="panel.checkpointLoad">↩️ Wróć do checkpointu</button>
-        </div>
-    </div>
-
     <div class="dice-section" id="diceSection">
         <div class="section-header">
             <label data-i18n="panel.diceLabel">Kostki do gry</label>
@@ -136,6 +127,88 @@
             <button class="btn-dice" onclick="rollDice(20)" data-dice-sides="20"></button>
         </div>
         <div id="diceResult" class="dice-result" data-i18n="panel.diceChooseHint">Wybierz kostkę, aby rzucić.</div>
+    </div>
+
+    <div class="combat-section" id="combatSection">
+        <div class="section-header">
+            <label data-i18n="panel.combatLabel">Gonitwa Cieni — Walka</label>
+        </div>
+
+        <div id="combatSetup" class="combat-setup">
+            <div class="combat-input-row">
+                <span data-i18n="panel.combatRoundsLabel">Liczba rund:</span>
+                <div class="item-controls">
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('Rounds', -1)">-</button>
+                    <span id="combatInputRoundsVal" class="item-val">5</span>
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('Rounds', 1)">+</button>
+                </div>
+            </div>
+            <div class="combat-input-row">
+                <span data-i18n="panel.combatEnemyHpLabel">Życie przeciwnika:</span>
+                <div class="item-controls">
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('EnemyHp', -1)">-</button>
+                    <span id="combatInputEnemyHpVal" class="item-val">10</span>
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('EnemyHp', 1)">+</button>
+                </div>
+            </div>
+            <div class="combat-input-row">
+                <span data-i18n="panel.combatEnemyDamageLabel">Obrażenia przeciwnika:</span>
+                <div class="item-controls">
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('EnemyDamage', -1)">-</button>
+                    <span id="combatInputEnemyDamageVal" class="item-val">3</span>
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('EnemyDamage', 1)">+</button>
+                </div>
+            </div>
+            <div class="combat-input-row">
+                <span data-i18n="panel.combatPlayerHpLabel">Twoje punkty ŻYCIA:</span>
+                <div class="item-controls">
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('PlayerHp', -1)">-</button>
+                    <span id="combatInputPlayerHpVal" class="item-val">10</span>
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('PlayerHp', 1)">+</button>
+                </div>
+            </div>
+            <div class="combat-input-row">
+                <span data-i18n="panel.combatArmorLabel">Premia z pancerza:</span>
+                <div class="item-controls">
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('Armor', -1)">-</button>
+                    <span id="combatInputArmorVal" class="item-val">0</span>
+                    <button type="button" class="item-btn" onclick="adjustCombatSetupValue('Armor', 1)">+</button>
+                </div>
+            </div>
+            <button class="btn-combat-start" onclick="startCombat()" data-i18n="panel.combatStart">Rozpocznij walkę</button>
+        </div>
+
+        <div id="combatFight" class="combat-fight" style="display:none;">
+            <div class="combat-status-row">
+                <div class="combat-status-item">
+                    <span data-i18n="panel.combatRoundStatus">Runda:</span>
+                    <strong id="combatRoundValue">1/5</strong>
+                </div>
+                <div class="combat-status-item">
+                    <span data-i18n="panel.combatEnemyHpStatus">Życie przeciwnika:</span>
+                    <strong id="combatEnemyHpValue">10</strong>
+                    <span id="combatEnemyHpIcons" class="combat-icon-row"></span>
+                </div>
+                <div class="combat-status-item">
+                    <span data-i18n="panel.combatPlayerHpStatus">Twoje ŻYCIE:</span>
+                    <strong id="combatPlayerHpValue">10</strong>
+                    <span id="combatPlayerHpIcons" class="combat-icon-row"></span>
+                </div>
+            </div>
+
+            <div class="combat-attack-buttons">
+                <button class="btn-combat-attack" onclick="combatAttack(7, 1)" data-i18n="panel.combatAttack7">Min. 7 (-1 WALKI)</button>
+                <button class="btn-combat-attack" onclick="combatAttack(9, 3)" data-i18n="panel.combatAttack9">Min. 9 (-3 WALKI)</button>
+                <button class="btn-combat-attack" onclick="combatAttack(11, 5)" data-i18n="panel.combatAttack11">Min. 11 (-5 WALKI)</button>
+            </div>
+
+            <div id="combatRollResult" class="dice-result combat-roll-result"></div>
+            <div id="combatOutcome" class="combat-outcome"></div>
+
+            <div id="combatLog" class="combat-log"></div>
+
+            <button class="btn-death btn-combat-reset" onclick="resetCombat()" data-i18n="panel.combatReset">Zakończ walkę</button>
+        </div>
     </div>
 
 </div>
@@ -170,12 +243,12 @@
                 <span data-i18n="options.showInventory">Statystyki i ekwipunek</span>
             </label>
             <label class="option-row">
-                <input type="checkbox" id="optShowCheckpoint" onchange="updateUiSetting('showCheckpoint', this.checked)">
-                <span data-i18n="options.showCheckpoint">Punkt zapisu (checkpoint)</span>
-            </label>
-            <label class="option-row">
                 <input type="checkbox" id="optShowDice" onchange="updateUiSetting('showDice', this.checked)">
                 <span data-i18n="options.showDice">Kostki do gry</span>
+            </label>
+            <label class="option-row">
+                <input type="checkbox" id="optShowCombat" onchange="updateUiSetting('showCombat', this.checked)">
+                <span data-i18n="options.showCombat">Gonitwa Cieni — Walka</span>
             </label>
         </div>
 
@@ -281,6 +354,8 @@
 
 <script src="i18n/pl.js"></script>
 <script src="i18n/en.js"></script>
+<script src="js/local_storage.js"></script>
+<script src="js/api_storage.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/state.js"></script>
@@ -289,10 +364,10 @@
 <script src="js/paragraph.js"></script>
 <script src="js/options.js"></script>
 <script src="js/stats.js"></script>
-<script src="js/checkpoint.js"></script>
 <script src="js/items.js"></script>
 <script src="js/io.js"></script>
 <script src="js/dice.js"></script>
+<script src="js/combat.js"></script>
 <script src="js/games.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/main.js"></script>

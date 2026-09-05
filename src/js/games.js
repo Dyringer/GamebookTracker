@@ -2,6 +2,18 @@ const GAMES_REGISTRY_KEY = 'gamebook-tracker-games';
 const ACTIVE_GAME_KEY = 'gamebook-tracker-active-id';
 const LEGACY_AUTOSAVE_KEY = 'gamebook-tracker-autosave';
 
+// Registry reads/writes are read-modify-write over the network (unlike the old synchronous
+// localStorage). Two concurrent callers (e.g. autosave vs. an explicit user action) could each
+// read the same base list and then overwrite each other's changes. Serializing every top-level
+// registry-touching call through this queue prevents that lost-update race.
+let registryQueue = Promise.resolve();
+
+function withRegistryLock(task) {
+    const result = registryQueue.then(task, task);
+    registryQueue = result.then(() => {}, () => {});
+    return result;
+}
+
 function defaultGameTitle() {
     return t('menu.defaultGameTitle');
 }
@@ -45,82 +57,82 @@ async function addGameToRegistry(id, title, saveObj, stats) {
 }
 
 async function migrateLegacyAutosaveIfNeeded() {
-    const registry = await loadRegistry();
-    if (registry.length > 0) return;
+    return withRegistryLock(async () => {
+        const registry = await loadRegistry();
+        if (registry.length > 0) return;
 
-    const legacyValue = await storageGet(LEGACY_AUTOSAVE_KEY);
-    if (!legacyValue) return;
+        const legacyValue = await storageGet(LEGACY_AUTOSAVE_KEY);
+        if (!legacyValue) return;
 
-    const saveObj = JSON.parse(legacyValue);
-    const id = createGameId();
+        const saveObj = JSON.parse(legacyValue);
+        const id = createGameId();
 
-    await addGameToRegistry(id, saveObj.gameTitle || defaultGameTitle(), saveObj);
-    await setActiveGameId(id);
-    await storageDelete(LEGACY_AUTOSAVE_KEY);
+        await addGameToRegistry(id, saveObj.gameTitle || defaultGameTitle(), saveObj);
+        await setActiveGameId(id);
+        await storageDelete(LEGACY_AUTOSAVE_KEY);
+    });
 }
 
 async function createNewGame(title) {
-    const id = createGameId();
-    const finalTitle = (title || '').trim() || t('menu.defaultNewGameTitle');
-    const saveObj = {
-        gameTitle: finalTitle,
-        playerItems: createDefaultPlayerItems(),
-        nodes: [createStartNode()],
-        edges: [],
-        checkpoint: null,
-        uiSettings: createDefaultUiSettings(),
-        layoutMode: 'auto',
-        physicsConfig: createDefaultPhysicsConfig()
-    };
+    return withRegistryLock(async () => {
+        const id = createGameId();
+        const saveObj = buildFreshSaveObject(title);
 
-    await addGameToRegistry(id, finalTitle, saveObj);
-    return id;
+        await addGameToRegistry(id, saveObj.gameTitle, saveObj);
+        return id;
+    });
 }
 
 async function deleteGame(id) {
-    const registry = await loadRegistry();
-    const filtered = registry.filter(g => g.id !== id);
-    await saveRegistry(filtered);
-    await storageDelete(gameSaveKey(id));
+    return withRegistryLock(async () => {
+        const registry = await loadRegistry();
+        const filtered = registry.filter(g => g.id !== id);
+        await saveRegistry(filtered);
+        await storageDelete(gameSaveKey(id));
 
-    const activeId = await getActiveGameId();
-    if (activeId === id) {
-        await storageDelete(ACTIVE_GAME_KEY);
-    }
+        const activeId = await getActiveGameId();
+        if (activeId === id) {
+            await storageDelete(ACTIVE_GAME_KEY);
+        }
+    });
 }
 
 async function renameGame(id, newTitle) {
     const finalTitle = (newTitle || '').trim();
     if (!finalTitle) return;
 
-    const registry = await loadRegistry();
-    const entry = registry.find(g => g.id === id);
-    if (!entry) return;
-    entry.title = finalTitle;
-    await saveRegistry(registry);
+    return withRegistryLock(async () => {
+        const registry = await loadRegistry();
+        const entry = registry.find(g => g.id === id);
+        if (!entry) return;
+        entry.title = finalTitle;
+        await saveRegistry(registry);
 
-    const saveValue = await storageGet(gameSaveKey(id));
-    if (!saveValue) return;
-    const saveObj = JSON.parse(saveValue);
-    saveObj.gameTitle = finalTitle;
-    await storageSet(gameSaveKey(id), JSON.stringify(saveObj));
+        const saveValue = await storageGet(gameSaveKey(id));
+        if (!saveValue) return;
+        const saveObj = JSON.parse(saveValue);
+        saveObj.gameTitle = finalTitle;
+        await storageSet(gameSaveKey(id), JSON.stringify(saveObj));
+    });
 }
 
 async function duplicateGame(id) {
-    const registry = await loadRegistry();
-    const source = registry.find(g => g.id === id);
-    if (!source) return null;
+    return withRegistryLock(async () => {
+        const registry = await loadRegistry();
+        const source = registry.find(g => g.id === id);
+        if (!source) return null;
 
-    const saveValue = await storageGet(gameSaveKey(id));
-    if (!saveValue) return null;
+        const saveValue = await storageGet(gameSaveKey(id));
+        if (!saveValue) return null;
 
-    const newId = createGameId();
-    const saveObj = JSON.parse(saveValue);
-    const newTitle = t('menu.duplicateSuffix', { title: source.title });
-    saveObj.gameTitle = newTitle;
+        const newId = createGameId();
+        const saveObj = JSON.parse(saveValue);
+        const newTitle = t('menu.duplicateSuffix', { title: source.title });
+        saveObj.gameTitle = newTitle;
 
-    await addGameToRegistry(newId, newTitle, saveObj, source.stats);
-    return newId;
+        await addGameToRegistry(newId, newTitle, saveObj, source.stats);
+        return newId;
+    });
 }
 
 async function exportGame(id) {
@@ -136,10 +148,12 @@ async function exportGame(id) {
 }
 
 async function importGameFromSaveObject(saveObj) {
-    const id = createGameId();
-    const title = saveObj.gameTitle || t('menu.defaultImportedGameTitle');
-    await addGameToRegistry(id, title, saveObj);
-    return id;
+    return withRegistryLock(async () => {
+        const id = createGameId();
+        const title = saveObj.gameTitle || t('menu.defaultImportedGameTitle');
+        await addGameToRegistry(id, title, saveObj);
+        return id;
+    });
 }
 
 async function switchToGame(id) {
@@ -155,11 +169,13 @@ async function switchToGame(id) {
 }
 
 async function touchActiveGameRegistryEntry(activeId, saveObj) {
-    const registry = await loadRegistry();
-    const entry = registry.find(g => g.id === activeId);
-    if (!entry) return;
-    entry.title = saveObj.gameTitle || entry.title;
-    entry.lastPlayed = Date.now();
-    entry.stats = computeStatsFromSave(saveObj);
-    await saveRegistry(registry);
+    return withRegistryLock(async () => {
+        const registry = await loadRegistry();
+        const entry = registry.find(g => g.id === activeId);
+        if (!entry) return;
+        entry.title = saveObj.gameTitle || entry.title;
+        entry.lastPlayed = Date.now();
+        entry.stats = computeStatsFromSave(saveObj);
+        await saveRegistry(registry);
+    });
 }

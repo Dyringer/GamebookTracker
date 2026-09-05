@@ -104,7 +104,34 @@ function applySpreadPreset(level) {
 }
 
 function createDefaultUiSettings() {
-    return { showNote: true, showInventory: true, showCheckpoint: true, showDice: true };
+    return { showNote: true, showInventory: true, showDice: true, showCombat: false };
+}
+
+// Single source of truth for the persisted save shape. Anything that writes a save
+// (autosave, new game, import) must go through one of these two so a new field can't
+// be added in one call site and forgotten in another.
+function buildSaveObject(overrides) {
+    return {
+        gameTitle: defaultGameTitle(),
+        nodes: nodes.get(),
+        edges: edges.get(),
+        uiSettings: uiSettings,
+        layoutMode: layoutMode,
+        physicsConfig: physicsConfig,
+        ...overrides
+    };
+}
+
+// Same shape as buildSaveObject, but for a brand-new game that has no live state yet.
+function buildFreshSaveObject(title) {
+    return {
+        gameTitle: (title || '').trim() || t('menu.defaultNewGameTitle'),
+        nodes: [createStartNode()],
+        edges: [],
+        uiSettings: createDefaultUiSettings(),
+        layoutMode: 'auto',
+        physicsConfig: createDefaultPhysicsConfig()
+    };
 }
 
 function createDefaultPhysicsConfig() {
@@ -122,8 +149,6 @@ let edges = new vis.DataSet([]);
 let selectedNodeId = START_NODE_ID;
 
 let playerItems = createDefaultPlayerItems();
-let nextItemId = 4;
-let currentCheckpoint = null;
 let uiSettings = createDefaultUiSettings();
 let layoutMode = 'auto';
 let physicsConfig = createDefaultPhysicsConfig();

@@ -52,7 +52,6 @@ async function setLanguage(lang) {
     if (getCurrentScreen() === 'graph') {
         relabelAllNodesForLanguage();
         updatePanel();
-        renderCheckpointInfo();
         syncOptionsCheckboxes();
     }
     syncLanguageSwitcherUI();

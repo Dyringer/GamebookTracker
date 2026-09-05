@@ -1,13 +1,40 @@
+// Picks a storage backend at runtime: localStorageBackend when opened as a local file or when
+// the save API turns out to be unreachable (e.g. hosted on a plain static server without it),
+// apiStorageBackend otherwise. Callers only ever see storageGet/storageSet/storageDelete below.
+let activeStorageBackend = null;
+
+async function resolveStorageBackend() {
+    if (location.protocol === 'file:') return localStorageBackend;
+
+    try {
+        await apiStorageBackend.get(ACTIVE_GAME_KEY);
+        return apiStorageBackend;
+    } catch (err) {
+        console.warn('Save API niedostępne, używam localStorage:', err);
+        return localStorageBackend;
+    }
+}
+
+async function getStorageBackend() {
+    if (!activeStorageBackend) {
+        activeStorageBackend = resolveStorageBackend();
+    }
+    return activeStorageBackend;
+}
+
 async function storageGet(key) {
-    return localStorage.getItem(key);
+    const backend = await getStorageBackend();
+    return backend.get(key);
 }
 
 async function storageSet(key, value) {
-    localStorage.setItem(key, value);
+    const backend = await getStorageBackend();
+    return backend.set(key, value);
 }
 
 async function storageDelete(key) {
-    localStorage.removeItem(key);
+    const backend = await getStorageBackend();
+    return backend.delete(key);
 }
 
 function showAutosaveIndicator() {
@@ -66,16 +93,7 @@ async function autosaveState() {
         if (!activeId) return;
 
         const title = document.getElementById('gameTitle').value.trim() || defaultGameTitle();
-        const stateObj = {
-            gameTitle: title,
-            playerItems: playerItems,
-            nodes: nodes.get(),
-            edges: edges.get(),
-            checkpoint: currentCheckpoint,
-            uiSettings: uiSettings,
-            layoutMode: layoutMode,
-            physicsConfig: physicsConfig
-        };
+        const stateObj = buildSaveObject({ gameTitle: title });
         await storageSet(gameSaveKey(activeId), JSON.stringify(stateObj));
         showAutosaveIndicator();
         await touchActiveGameRegistryEntry(activeId, stateObj);

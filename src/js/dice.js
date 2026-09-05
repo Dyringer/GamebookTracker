@@ -18,6 +18,22 @@ function rollRandomSet(sides, count) {
     return rolls;
 }
 
+// Shared "spin then settle" animation used by both the dice roller and combat attacks:
+// repeatedly calls onTick with a random intermediate value, then calls onSettle once
+// durationMs has elapsed. Used by rollDice (dice.js) and combatAttack (combat.js).
+function runDiceSpinAnimation({ durationMs, tickIntervalMs, onTick, onSettle }) {
+    const startTime = Date.now();
+
+    const intervalId = setInterval(() => {
+        if (Date.now() - startTime >= durationMs) {
+            clearInterval(intervalId);
+            onSettle();
+            return;
+        }
+        onTick();
+    }, tickIntervalMs);
+}
+
 function setDiceControlsDisabled(disabled) {
     document.querySelectorAll('.btn-dice').forEach(btn => { btn.disabled = disabled; });
     document.getElementById('diceCount').disabled = disabled;
@@ -39,22 +55,19 @@ function rollDice(sides) {
     setDiceControlsDisabled(true);
     document.getElementById('diceResult').classList.add('dice-rolling');
 
-    const animationDurationMs = 1000;
-    const tickIntervalMs = 70;
-    const startTime = Date.now();
-
-    const intervalId = setInterval(() => {
-        if (Date.now() - startTime >= animationDurationMs) {
-            clearInterval(intervalId);
+    runDiceSpinAnimation({
+        durationMs: 1000,
+        tickIntervalMs: 70,
+        onTick: () => {
+            const spinRolls = rollRandomSet(sides, count);
+            const spinTotal = spinRolls.reduce((sum, roll) => sum + roll, 0);
+            renderDiceRoll(sides, count, spinRolls, spinTotal);
+        },
+        onSettle: () => {
             renderDiceRoll(sides, count, finalRolls, finalTotal);
             document.getElementById('diceResult').classList.remove('dice-rolling');
             setDiceControlsDisabled(false);
             diceRollInProgress = false;
-            return;
         }
-
-        const spinRolls = rollRandomSet(sides, count);
-        const spinTotal = spinRolls.reduce((sum, roll) => sum + roll, 0);
-        renderDiceRoll(sides, count, spinRolls, spinTotal);
-    }, tickIntervalMs);
+    });
 }

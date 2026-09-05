@@ -90,40 +90,15 @@ function renderStatusBadge(status, node) {
     const commentInput = document.getElementById('specialComment');
 
     commentBox.style.display = 'none';
-
-    switch (status) {
-        case 'success':
-            badge.innerText = t('status.badge.success');
-            badge.style.background = '#2e7d32';
-            badge.style.color = '#fff';
-            break;
-        case 'death':
-            badge.innerText = t('status.badge.death');
-            badge.style.background = '#c62828';
-            badge.style.color = '#fff';
-            break;
-        case 'special':
-            badge.innerText = t('status.badge.special');
-            badge.style.background = '#fbc02d';
-            badge.style.color = '#000';
-            commentBox.style.display = 'block';
-            commentInput.value = node.comment || '';
-            break;
-        case 'start':
-            badge.innerText = t('status.badge.start');
-            badge.style.background = '#0288d1';
-            badge.style.color = '#fff';
-            break;
-        case 'explored':
-            badge.innerText = t('status.badge.explored');
-            badge.style.background = '#424242';
-            badge.style.color = '#fff';
-            break;
-        default:
-            badge.innerText = t('status.badge.unexplored');
-            badge.style.background = '#181818';
-            badge.style.color = '#666';
+    if (status === 'special') {
+        commentBox.style.display = 'block';
+        commentInput.value = node.comment || '';
     }
+
+    const statusKey = COLORS[status] ? status : 'unexplored';
+    badge.innerText = t(`status.badge.${statusKey}`);
+    badge.style.background = COLORS[statusKey].background;
+    badge.style.color = FONT_BY_STATUS[statusKey];
 }
 
 function renderChoiceInputs() {

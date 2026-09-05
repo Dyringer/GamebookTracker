@@ -434,6 +434,84 @@
         cursor: not-allowed;
     }
 
+    .combat-section {
+        background: #2e1512;
+        border: 1px solid #6b2c24;
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    .combat-setup, .combat-fight { display: flex; flex-direction: column; gap: 8px; }
+
+    .combat-input-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        font-size: var(--font-sm);
+        color: #aaa;
+    }
+    .combat-input-row input {
+        width: 64px;
+        padding: 4px 6px;
+        font-size: var(--font-sm);
+        text-align: center;
+    }
+
+    .btn-combat-start { margin-top: 4px; padding: 10px; background: #b71c1c; }
+
+    .combat-status-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 6px;
+        padding: 6px;
+    }
+    .combat-status-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: var(--font-xs);
+        color: #aaa;
+        flex: 1;
+    }
+    .combat-status-item strong { font-size: var(--font-md); color: #fff; }
+    .combat-icon-row { font-size: var(--font-sm); line-height: 1.3; letter-spacing: 1px; text-align: center; }
+
+    .combat-attack-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+    .btn-combat-attack { background: #b71c1c; padding: 8px 4px; font-size: var(--font-sm); }
+    .btn-combat-attack:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .combat-roll-result { min-height: 1.3em; }
+
+    .combat-outcome { text-align: center; font-weight: bold; font-size: var(--font-md); min-height: 1.3em; }
+    .combat-outcome-win { color: #66bb6a; }
+    .combat-outcome-lose { color: #ef5350; }
+
+    .combat-log {
+        max-height: 120px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 4px;
+    }
+    .combat-log-entry {
+        font-size: var(--font-xs);
+        color: #ccc;
+        background: #1a1a1a;
+        border-radius: 4px;
+        padding: 4px 6px;
+    }
+
+    .btn-combat-reset { margin-top: 2px; }
+
     .autosave-indicator {
         position: absolute;
         left: 0;
@@ -608,27 +686,10 @@
     .section-header { display: flex; justify-content: space-between; align-items: center; }
     .btn-small-add { padding: 4px 10px; font-size: var(--font-sm); background: #00838f; }
 
-    .checkpoint-section {
-        background: #1a2733;
-        border: 1px solid #294559;
-        border-radius: 8px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 4px;
-    }
-    .checkpoint-info { font-size: var(--font-sm); color: #90caf9; }
-    .checkpoint-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .btn-checkpoint-save { background: #1565c0; }
-    .btn-checkpoint-load { background: #0277bd; }
-
     #playerItemsContainer {
         display: flex;
         flex-direction: column;
         gap: 6px;
-        max-height: 180px;
-        overflow-y: auto;
     }
 
     .item-row {

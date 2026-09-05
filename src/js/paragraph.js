@@ -25,26 +25,40 @@ function createNewUnexploredNode(id) {
     return newNode;
 }
 
+// Reads the choice inputs the user typed into the panel, deduplicated and validated.
+// Kept separate from applyChoiceTargets so the DOM read and the graph mutation aren't
+// interleaved in one loop.
+function readChoiceTargetIdsFromDom() {
+    const targetIds = [];
+    const seen = new Set();
+
+    document.querySelectorAll('.target-node').forEach(input => {
+        const targetId = parseInt(input.value);
+        if (isNaN(targetId) || targetId <= 0) return;
+        if (seen.has(targetId)) return;
+        seen.add(targetId);
+        targetIds.push(targetId);
+    });
+
+    return targetIds;
+}
+
+function applyChoiceTargets(sourceNodeId, targetIds) {
+    targetIds.forEach(targetId => {
+        if (!nodes.get(targetId)) {
+            nodes.add(createNewUnexploredNode(targetId));
+        }
+        edges.add({ from: sourceNodeId, to: targetId });
+    });
+}
+
 function saveParagraph() {
     if (!selectedNodeId) return;
 
     const oldEdges = edges.get({ filter: e => e.from === selectedNodeId });
     edges.remove(oldEdges.map(e => e.id));
 
-    const inputs = document.querySelectorAll('.target-node');
-    const addedTargets = new Set();
-
-    inputs.forEach(input => {
-        const targetId = parseInt(input.value);
-        if (isNaN(targetId) || targetId <= 0) return;
-        if (addedTargets.has(targetId)) return;
-        addedTargets.add(targetId);
-
-        if (!nodes.get(targetId)) {
-            nodes.add(createNewUnexploredNode(targetId));
-        }
-        edges.add({ from: selectedNodeId, to: targetId });
-    });
+    applyChoiceTargets(selectedNodeId, readChoiceTargetIdsFromDom());
 
     updateExplorationStatus();
     network.selectNodes([selectedNodeId]);
@@ -60,7 +74,7 @@ function deleteSelectedNode() {
 
     removeEdgesConnectedToNode(selectedNodeId);
     nodes.remove(selectedNodeId);
-    selectedNodeId = START_NODE_ID;
+    selectNode(START_NODE_ID);
     updateExplorationStatus();
     network.selectNodes([START_NODE_ID]);
     updatePanel();
@@ -78,7 +92,7 @@ function searchParagraph() {
     if (isNaN(targetId)) return;
 
     if (nodes.get(targetId)) {
-        selectedNodeId = targetId;
+        selectNode(targetId, selectedNodeId);
         network.selectNodes([selectedNodeId]);
         network.focus(selectedNodeId, { scale: 1.0, animation: { duration: 500, easingFunction: 'easeInOutQuad' } });
         updatePanel();

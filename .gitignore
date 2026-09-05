@@ -5,3 +5,6 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Local refactor notes, not tracked
+/TODO.md

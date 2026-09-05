@@ -3,17 +3,16 @@ function loadGameState(content) {
         document.getElementById('gameTitle').value = content.gameTitle;
     }
 
-    playerItems = content.playerItems || createDefaultPlayerItems();
-    nextItemId = playerItems.reduce((max, i) => Math.max(max, i.id || 0), 0) + 1;
+    selectedNodeId = null;
+    setPlayerItems([]);
 
-    renderPlayerItems();
     nodes.clear();
     edges.clear();
     nodes.add(content.nodes);
     edges.add(content.edges);
 
-    currentCheckpoint = content.checkpoint || null;
-    renderCheckpointInfo();
+    normalizeLegacyNodeInventories();
+    migrateLegacyInventoryIfNeeded(content);
 
     uiSettings = { ...createDefaultUiSettings(), ...content.uiSettings };
     applyUiSettings();
@@ -35,8 +34,8 @@ function loadGameState(content) {
     applyLayoutMode();
     syncLayoutModeUI();
 
-    selectedNodeId = START_NODE_ID;
     updateExplorationStatus();
+    selectNode(START_NODE_ID);
     updatePanel();
 }
 

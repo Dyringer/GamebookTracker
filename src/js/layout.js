@@ -1,5 +1,5 @@
 function handleNodeSelected(params) {
-    selectedNodeId = params.nodes[0];
+    selectNode(params.nodes[0], selectedNodeId);
     updatePanel();
 }
 
