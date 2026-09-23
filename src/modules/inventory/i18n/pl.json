@@ -1,0 +1,29 @@
+{
+  "item.defaultHp": "HP",
+  "item.defaultGold": "Złoto",
+  "item.defaultKeys": "Klucze",
+  "item.defaultNewItemName": "Nowy przedmiot",
+  "item.defaultNewStatName": "Nowa cecha",
+  "item.wildcardStatName": "DOWOLNA",
+
+  "panel.copyFromLabel": "Kopiuj staty/ekwipunek z",
+  "panel.copyFromEmpty": "Żaden paragraf nie prowadzi tutaj.",
+
+  "panel.statsLabel": "Statystyki",
+  "panel.addStat": "+ Dodaj",
+  "panel.inventoryLabel": "Ekwipunek",
+  "panel.addItem": "+ Dodaj",
+  "panel.itemNamePlaceholder": "Nazwa...",
+  "panel.itemSettings": "Modyfikatory",
+
+  "panel.findingsLabel": "Znajdźki tego paragrafu",
+  "panel.findingsEmpty": "Brak znajdziek — dodaj poniżej.",
+
+  "findings.kindGainItem": "+EQ",
+  "findings.kindLoseItem": "-EQ",
+  "findings.kindGainStat": "+STATY",
+  "findings.kindLoseStat": "-STATY",
+
+  "confirm.removeItem": "Usunąć \"{name}\" z ekwipunku?",
+  "confirm.removeFinding": "Usunąć \"{name}\" z listy znajdziek?"
+}

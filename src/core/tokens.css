@@ -1,0 +1,86 @@
+/*
+ * Shared design tokens. Custom properties pierce Shadow DOM boundaries
+ * (unlike normal style rules), so every component's shadow root can
+ * reference these without redefining values locally.
+ */
+:root {
+  /* Node/paragraph status colors — ported from the original's COLORS/FONT_BY_STATUS */
+  --color-status-unexplored-bg: #111111;
+  --color-status-unexplored-border: #222222;
+  --color-status-unexplored-font: #666;
+
+  --color-status-explored-bg: #424242;
+  --color-status-explored-border: #757575;
+  --color-status-explored-font: #c3c3c3;
+
+  --color-status-start-bg: #0288d1;
+  --color-status-start-border: #01579b;
+  --color-status-start-font: #fff;
+
+  --color-status-success-bg: #2e7d32;
+  --color-status-success-border: #1b5e20;
+  --color-status-success-font: #fff;
+
+  --color-status-death-bg: #c62828;
+  --color-status-death-border: #b71c1c;
+  --color-status-death-font: #fff;
+
+  --color-status-special-bg: #fbc02d;
+  --color-status-special-border: #f57f17;
+  --color-status-special-font: #000;
+
+  --color-edge-default: #444;
+  --color-edge-path: #29b6f6;
+
+  /* Surfaces */
+  --color-bg: #121212;
+  --color-surface: #1e1e1e;
+  --color-surface-alt: #262626;
+  --color-border: #333;
+  --color-text: #eee;
+  --color-text-muted: #999;
+
+  /* Accent / action colors */
+  --color-primary: #0288d1;
+  --color-danger: #c62828;
+  --color-danger-strong: #b71c1c;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+
+  /* Type */
+  --font-family: system-ui, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+
+  /* Layout */
+  --panel-width-desktop: 380px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  height: 100%;
+}
+
+#app {
+  height: 100%;
+}
+
+.build-info {
+  position: fixed;
+  bottom: var(--space-xs);
+  right: var(--space-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}

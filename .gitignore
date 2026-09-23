@@ -1,10 +1,7 @@
-# Build output (regenerate with `node build.js`)
-/dist/
+node_modules/
+dist/
 
-# OS/editor cruft
-.DS_Store
-Thumbs.db
-*.log
+.claude
+ARCHITECTURE.md
+CLAUDE.md
 
-# Local refactor notes, not tracked
-/TODO.md

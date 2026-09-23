@@ -1,0 +1,6 @@
+{
+  "panel.diceLabel": "Dice",
+  "panel.diceCountLabel": "Number of dice:",
+  "panel.dicePrefix": "d",
+  "panel.diceChooseHint": "Choose a die to roll."
+}

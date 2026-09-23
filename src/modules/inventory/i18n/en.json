@@ -1,0 +1,29 @@
+{
+  "item.defaultHp": "HP",
+  "item.defaultGold": "Gold",
+  "item.defaultKeys": "Keys",
+  "item.defaultNewItemName": "New item",
+  "item.defaultNewStatName": "New stat",
+  "item.wildcardStatName": "ANY",
+
+  "panel.copyFromLabel": "Copy stats/inventory from",
+  "panel.copyFromEmpty": "No previous paragraphs lead here.",
+
+  "panel.statsLabel": "Stats",
+  "panel.addStat": "+ Add",
+  "panel.inventoryLabel": "Inventory",
+  "panel.addItem": "+ Add",
+  "panel.itemNamePlaceholder": "Name...",
+  "panel.itemSettings": "Modifiers",
+
+  "panel.findingsLabel": "This paragraph's findings",
+  "panel.findingsEmpty": "No findings yet — add one below.",
+
+  "findings.kindGainItem": "+EQ",
+  "findings.kindLoseItem": "-EQ",
+  "findings.kindGainStat": "+STAT",
+  "findings.kindLoseStat": "-STAT",
+
+  "confirm.removeItem": "Remove \"{name}\" from your inventory?",
+  "confirm.removeFinding": "Remove \"{name}\" from the findings list?"
+}

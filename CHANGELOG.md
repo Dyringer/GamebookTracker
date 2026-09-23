@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0
+
+### Changed
+- Full rewrite from vanilla JS to modular TypeScript, built with Vite into a
+  single-file HTML output. Code is now split into `core` (app shell, state
+  stores, storage, i18n) and `modules` (graph, panel, inventory, dice,
+  combat, menu, options, findings-list), each with its own translations.
+
 ## 0.2
 
 ### Added

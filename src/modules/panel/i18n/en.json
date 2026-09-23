@@ -1,0 +1,44 @@
+{
+  "panel.gameTitlePlaceholder": "Game name...",
+  "panel.paragraphLabel": "Paragraph:",
+  "panel.commentPlaceholder": "Comment (e.g. You receive a sword)",
+  "panel.choicesLabel": "Exits from this paragraph:",
+  "panel.addChoice": "+ Add another choice",
+  "panel.choiceTargetPlaceholder": "Paragraph #",
+  "panel.nodeLevelLabel": "Level in hierarchy (column)",
+  "panel.nodeLevelAuto": "Auto",
+  "panel.nodeLevelHint": "Leave empty for automatic level. Set it manually e.g. for the first paragraph of a parallel branch, to align it with another.",
+  "panel.saveParagraph": "Save choices",
+  "panel.deleteParagraph": "Delete paragraph",
+  "panel.noteLabel": "Note / paragraph text (optional)",
+  "panel.notePlaceholder": "Paste the paragraph text here...",
+
+  "status.button.normal": "Normal",
+  "status.button.success": "Victory",
+  "status.button.death": "Death",
+  "status.button.special": "Special",
+  "status.special.defaultComment": "Special",
+
+  "options.showNote": "Paragraph note",
+  "options.showStats": "Stats",
+  "options.showInventory": "Inventory",
+  "options.showCopyFrom": "Copy from previous paragraph",
+  "options.showFindings": "Findings list",
+  "options.showDice": "Dice",
+
+  "toast.startNodeStatusLocked": "The starting paragraph always stays \"Start\" — its status cannot be changed.",
+  "toast.cannotDeleteStartNode": "You cannot delete the starting node.",
+
+  "panel.visitedInLayer": "Visited",
+  "panel.notVisitedInLayer": "Not visited",
+
+  "playthroughs.defaultFirstName": "Playthrough 1",
+  "playthroughs.defaultName": "Playthrough {n}",
+  "playthroughs.selectTitle": "Select playthrough",
+  "playthroughs.groupTitle": "Playthroughs",
+  "playthroughs.newTitle": "+ New playthrough",
+  "playthroughs.newPromptTitle": "New playthrough name",
+  "playthroughs.deleteTitle": "Delete playthrough",
+  "playthroughs.confirmDelete": "Delete playthrough \"{name}\"? This cannot be undone.",
+  "panel.visitedInLabel": "Visited in:"
+}

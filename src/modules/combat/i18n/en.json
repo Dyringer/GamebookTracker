@@ -1,0 +1,26 @@
+{
+  "panel.combatLabel": "Combat — Shadow Chaser",
+  "panel.combatRoundsLabel": "Number of rounds:",
+  "panel.combatEnemyHpLabel": "Enemy LIFE",
+  "panel.combatEnemyDamageLabel": "Enemy damage:",
+  "panel.combatPlayerHpLabel": "Your LIFE points:",
+  "panel.combatArmorLabel": "Armor bonus:",
+  "panel.combatStart": "Start combat",
+  "panel.combatRoundStatus": "Round:",
+  "panel.combatEnemyHpStatus": "Enemy LIFE",
+  "panel.combatPlayerHpStatus": "Your LIFE:",
+  "panel.combatAttack7": "Min. 7 (-1 COMBAT)",
+  "panel.combatAttack9": "Min. 9 (-3 COMBAT)",
+  "panel.combatAttack11": "Min. 11 (-5 COMBAT)",
+  "panel.combatReset": "End combat",
+
+  "combat.outcomeWin": "Victory! The enemy lost all COMBAT points.",
+  "combat.outcomeLose": "Defeat! Your LIFE points dropped to 0.",
+  "combat.outcomeOutOfRounds": "Out of rounds — the enemy survived the fight.",
+  "combat.logStart": "Combat started: {rounds} rounds, enemy has {hp} COMBAT points and deals {damage} damage.",
+  "combat.logHit": "Roll {roll} (threshold {threshold}) — hit! Enemy loses {damage} COMBAT points.",
+  "combat.logMiss": "Roll {roll} (threshold {threshold}) — miss! You lose {damage} LIFE points.",
+
+  "confirm.resetCombat": "End this fight for good? Progress will be lost.",
+  "confirm.syncCombatResult": "Save the fight result (life) as the character stat's new value?"
+}

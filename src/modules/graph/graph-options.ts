@@ -1,0 +1,121 @@
+import { registerOptions } from '../../core/options-registry';
+import { layoutMode, physicsConfig, setLayoutMode, applySpreadPreset, setAutoCentralGravity, setHierarchicalConfig, setManualConfig } from '../../core/store/ui-state';
+
+const isAuto = () => layoutMode.get() === 'auto';
+const isHierarchical = () => layoutMode.get() === 'hierarchical';
+const isManual = () => layoutMode.get() === 'manual';
+
+export function registerGraphOptions(): void {
+  registerOptions('graph', 'options.categoryGraph', [
+    {
+      key: 'layoutMode',
+      kind: 'select',
+      labelKey: 'options.layoutModeLabel',
+      order: 0,
+      get: () => layoutMode.get(),
+      set: (value) => setLayoutMode(value as 'auto' | 'hierarchical' | 'manual'),
+      choices: [
+        { value: 'auto', labelKey: 'options.layoutModeAuto' },
+        { value: 'hierarchical', labelKey: 'options.layoutModeHierarchical' },
+        { value: 'manual', labelKey: 'options.layoutModeManual' },
+      ],
+    },
+    {
+      key: 'spreadLevel',
+      kind: 'slider',
+      labelKey: 'options.spreadLabel',
+      hintKey: 'options.spreadHint',
+      order: 10,
+      min: 1,
+      max: 10,
+      step: 1,
+      visibleWhen: isAuto,
+      get: () => physicsConfig.get().auto.spreadLevel,
+      set: (value) => applySpreadPreset(value),
+    },
+    {
+      key: 'centralGravity',
+      kind: 'slider',
+      labelKey: 'options.centralGravityLabel',
+      hintKey: 'options.centralGravityHint',
+      order: 11,
+      min: 0,
+      max: 0.05,
+      step: 0.001,
+      visibleWhen: isAuto,
+      get: () => physicsConfig.get().auto.centralGravity,
+      set: (value) => setAutoCentralGravity(value),
+    },
+    {
+      key: 'hierarchicalDirection',
+      kind: 'select',
+      labelKey: 'options.directionLabel',
+      order: 20,
+      visibleWhen: isHierarchical,
+      get: () => physicsConfig.get().hierarchical.direction,
+      set: (value) => setHierarchicalConfig({ direction: value as 'LR' | 'UD' }),
+      choices: [
+        { value: 'LR', labelKey: 'options.directionLR' },
+        { value: 'UD', labelKey: 'options.directionUD' },
+      ],
+    },
+    {
+      key: 'hierarchicalSortMethod',
+      kind: 'select',
+      labelKey: 'options.sortMethodLabel',
+      order: 21,
+      visibleWhen: isHierarchical,
+      get: () => physicsConfig.get().hierarchical.sortMethod,
+      set: (value) => setHierarchicalConfig({ sortMethod: value as 'directed' | 'hubsize' }),
+      choices: [
+        { value: 'directed', labelKey: 'options.sortMethodDirected' },
+        { value: 'hubsize', labelKey: 'options.sortMethodHubsize' },
+      ],
+    },
+    {
+      key: 'levelSeparation',
+      kind: 'slider',
+      labelKey: 'options.levelSeparationLabel',
+      order: 22,
+      min: 50,
+      max: 300,
+      step: 10,
+      visibleWhen: isHierarchical,
+      get: () => physicsConfig.get().hierarchical.levelSeparation,
+      set: (value) => setHierarchicalConfig({ levelSeparation: value }),
+    },
+    {
+      key: 'nodeSpacing',
+      kind: 'slider',
+      labelKey: 'options.nodeSpacingLabel',
+      order: 23,
+      min: 50,
+      max: 300,
+      step: 10,
+      visibleWhen: isHierarchical,
+      get: () => physicsConfig.get().hierarchical.nodeSpacing,
+      set: (value) => setHierarchicalConfig({ nodeSpacing: value }),
+    },
+    {
+      key: 'gridSize',
+      kind: 'slider',
+      labelKey: 'options.gridSizeLabel',
+      order: 30,
+      min: 10,
+      max: 200,
+      step: 5,
+      visibleWhen: isManual,
+      get: () => physicsConfig.get().manual.gridSize,
+      set: (value) => setManualConfig({ gridSize: value }),
+    },
+    {
+      key: 'avoidOverlap',
+      kind: 'toggle',
+      labelKey: 'options.avoidOverlap',
+      order: 31,
+      visibleWhen: isManual,
+      get: () => physicsConfig.get().manual.avoidOverlap,
+      set: (value) => setManualConfig({ avoidOverlap: value }),
+    },
+  ]);
+}

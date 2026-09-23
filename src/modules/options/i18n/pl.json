@@ -1,0 +1,13 @@
+{
+  "options.title": "Ustawienia",
+  "options.close": "Zamknij",
+  "options.languageTitle": "Język / Language",
+  "options.categoryGraph": "Graf",
+  "options.categoryPanel": "Panel",
+  "options.categoryAppShell": "Układ",
+  "options.combatModuleTitle": "Walka — Gonitwa Cieni",
+  "options.combatHpStat": "Statystyka życia",
+  "options.combatArmorStat": "Statystyka obrony",
+  "options.combatRollModifierStat": "Statystyka modyfikatora rzutu",
+  "options.combatStatNone": "— brak —"
+}

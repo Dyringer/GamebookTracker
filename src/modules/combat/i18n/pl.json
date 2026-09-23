@@ -1,0 +1,26 @@
+{
+  "panel.combatLabel": "Walka — Gonitwa Cieni",
+  "panel.combatRoundsLabel": "Liczba rund:",
+  "panel.combatEnemyHpLabel": "Życie przeciwnika:",
+  "panel.combatEnemyDamageLabel": "Obrażenia przeciwnika:",
+  "panel.combatPlayerHpLabel": "Twoje punkty ŻYCIA:",
+  "panel.combatArmorLabel": "Premia z pancerza:",
+  "panel.combatStart": "Rozpocznij walkę",
+  "panel.combatRoundStatus": "Runda:",
+  "panel.combatEnemyHpStatus": "Życie przeciwnika:",
+  "panel.combatPlayerHpStatus": "Twoje ŻYCIE:",
+  "panel.combatAttack7": "Min. 7 (-1 WALKI)",
+  "panel.combatAttack9": "Min. 9 (-3 WALKI)",
+  "panel.combatAttack11": "Min. 11 (-5 WALKI)",
+  "panel.combatReset": "Zakończ walkę",
+
+  "combat.outcomeWin": "Zwycięstwo! Przeciwnik stracił wszystkie punkty WALKI.",
+  "combat.outcomeLose": "Porażka! Twoje punkty ŻYCIA spadły do 0.",
+  "combat.outcomeOutOfRounds": "Skończyły się rundy — przeciwnik przetrwał starcie.",
+  "combat.logStart": "Walka rozpoczęta: {rounds} rund, przeciwnik ma {hp} punktów WALKI i zadaje {damage} obrażeń.",
+  "combat.logHit": "Rzut {roll} (próg {threshold}) — trafienie! Przeciwnik traci {damage} punktów WALKI.",
+  "combat.logMiss": "Rzut {roll} (próg {threshold}) — pudło! Tracisz {damage} punktów ŻYCIA.",
+
+  "confirm.resetCombat": "Na pewno zakończyć tę walkę? Postęp zostanie utracony.",
+  "confirm.syncCombatResult": "Zapisać wynik walki (życie) jako nową wartość statystyki postaci?"
+}

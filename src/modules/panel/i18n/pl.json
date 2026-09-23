@@ -1,0 +1,44 @@
+{
+  "panel.gameTitlePlaceholder": "Nazwa gry...",
+  "panel.paragraphLabel": "Paragraf:",
+  "panel.commentPlaceholder": "Komentarz (np. Otrzymujesz miecz)",
+  "panel.choicesLabel": "Wyjścia z tego paragrafu:",
+  "panel.addChoice": "+ Dodaj kolejny wybór",
+  "panel.choiceTargetPlaceholder": "Nr paragrafu",
+  "panel.nodeLevelLabel": "Poziom w hierarchii (kolumna)",
+  "panel.nodeLevelAuto": "Auto",
+  "panel.nodeLevelHint": "Zostaw puste dla automatycznego poziomu. Ustaw ręcznie np. dla pierwszego paragrafu równoległej gałęzi, żeby wyrównać ją do innej.",
+  "panel.saveParagraph": "Zapisz wybory",
+  "panel.deleteParagraph": "Usuń paragraf",
+  "panel.noteLabel": "Notatka / treść paragrafu (opcjonalnie)",
+  "panel.notePlaceholder": "Wklej tu treść paragrafu...",
+
+  "status.button.normal": "Zwykły",
+  "status.button.success": "Wygrana",
+  "status.button.death": "Śmierć",
+  "status.button.special": "Specjalny",
+  "status.special.defaultComment": "Specjalny",
+
+  "options.showNote": "Notatka do paragrafu",
+  "options.showStats": "Statystyki",
+  "options.showInventory": "Ekwipunek",
+  "options.showCopyFrom": "Kopiuj z poprzedniego paragrafu",
+  "options.showFindings": "Lista znajdziek",
+  "options.showDice": "Kostki do gry",
+
+  "toast.startNodeStatusLocked": "Paragraf startowy zawsze pozostaje \"Start\" — nie można zmienić jego statusu.",
+  "toast.cannotDeleteStartNode": "Nie możesz usunąć węzła startowego.",
+
+  "panel.visitedInLayer": "Odwiedzone",
+  "panel.notVisitedInLayer": "Nie odwiedzone",
+
+  "playthroughs.defaultFirstName": "Rozgrywka 1",
+  "playthroughs.defaultName": "Rozgrywka {n}",
+  "playthroughs.selectTitle": "Wybierz rozgrywkę",
+  "playthroughs.groupTitle": "Rozgrywki",
+  "playthroughs.newTitle": "+ Nowa rozgrywka",
+  "playthroughs.newPromptTitle": "Nazwa nowej rozgrywki",
+  "playthroughs.deleteTitle": "Usuń rozgrywkę",
+  "playthroughs.confirmDelete": "Usunąć rozgrywkę \"{name}\"? Tej operacji nie można cofnąć.",
+  "panel.visitedInLabel": "Odwiedzono w:"
+}

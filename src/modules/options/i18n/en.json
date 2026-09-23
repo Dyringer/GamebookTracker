@@ -1,0 +1,13 @@
+{
+  "options.title": "Settings",
+  "options.close": "Close",
+  "options.languageTitle": "Język / Language",
+  "options.categoryGraph": "Graph",
+  "options.categoryPanel": "Panel",
+  "options.categoryAppShell": "Layout",
+  "options.combatModuleTitle": "Combat — Shadow Chaser",
+  "options.combatHpStat": "HP stat",
+  "options.combatArmorStat": "Armor stat",
+  "options.combatRollModifierStat": "Roll modifier stat",
+  "options.combatStatNone": "— none —"
+}

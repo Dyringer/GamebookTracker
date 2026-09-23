@@ -1,0 +1,6 @@
+{
+  "panel.diceLabel": "Kostki do gry",
+  "panel.diceCountLabel": "Liczba kostek:",
+  "panel.dicePrefix": "k",
+  "panel.diceChooseHint": "Wybierz kostkę, aby rzucić."
+}

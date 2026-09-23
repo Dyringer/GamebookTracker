@@ -1,0 +1,9 @@
+{
+  "findingsList.title": "Findings list",
+  "findingsList.back": "Back",
+  "findingsList.empty": "No special paragraph has any findings yet.",
+  "findingsList.noMatches": "No findings match your search.",
+  "findingsList.searchPlaceholder": "Search by name, comment or paragraph #...",
+  "findingsList.sortByParagraph": "Sort: paragraph #",
+  "findingsList.sortByKind": "Sort: category"
+}

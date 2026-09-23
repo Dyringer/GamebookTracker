@@ -1,0 +1,9 @@
+{
+  "findingsList.title": "Lista przedmiotów",
+  "findingsList.back": "Wstecz",
+  "findingsList.empty": "Żaden paragraf specjalny nie ma jeszcze znajdziek.",
+  "findingsList.noMatches": "Brak znajdziek pasujących do wyszukiwania.",
+  "findingsList.searchPlaceholder": "Szukaj po nazwie, komentarzu lub nr paragrafu...",
+  "findingsList.sortByParagraph": "Sortuj: nr paragrafu",
+  "findingsList.sortByKind": "Sortuj: kategoria"
+}

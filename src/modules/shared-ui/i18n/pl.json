@@ -1,0 +1,9 @@
+{
+  "modal.cancel": "Anuluj",
+  "modal.confirm": "Potwierdź",
+  "modal.ok": "OK",
+  "modal.itemEditorTitle": "Edytuj modyfikatory przedmiotu \"{name}\"",
+  "modal.addModifier": "+ Dodaj modyfikator",
+  "modal.yes": "Tak",
+  "modal.no": "Nie"
+}

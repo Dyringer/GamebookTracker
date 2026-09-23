@@ -1,0 +1,9 @@
+{
+  "modal.cancel": "Cancel",
+  "modal.confirm": "Confirm",
+  "modal.ok": "OK",
+  "modal.itemEditorTitle": "Edit modifiers for \"{name}\"",
+  "modal.addModifier": "+ Add modifier",
+  "modal.yes": "Yes",
+  "modal.no": "No"
+}
