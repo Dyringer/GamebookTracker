@@ -8,6 +8,7 @@ import { layoutMode, uiSettings } from '../../core/store/ui-state';
 import { uiLayoutMode } from '../../core/app-shell';
 import { playerItems } from '../inventory/inventory-state';
 import { playthroughs, activePlaythroughId } from '../../core/store/playthroughs-state';
+import { totalParagraphs } from '../../core/store/game-meta-state';
 import { showConfirm, showPrompt } from '../shared-ui/modal';
 import { createPlaythrough, deletePlaythrough } from '../panel/playthrough-actions';
 
@@ -25,6 +26,7 @@ export class OptionsViewElement extends BaseElement {
     this.watch((onChange) => playerItems.subscribe(onChange));
     this.watch((onChange) => playthroughs.subscribe(onChange));
     this.watch((onChange) => activePlaythroughId.subscribe(onChange));
+    this.watch((onChange) => totalParagraphs.subscribe(onChange));
   }
 
   connectedCallback(): void {
@@ -70,7 +72,8 @@ export class OptionsViewElement extends BaseElement {
         .group-title { font-size: var(--font-size-sm, 12px); font-weight: 600; text-transform: uppercase; color: var(--color-text-muted, #999); margin-bottom: var(--space-sm, 8px); }
         .option-children { padding-left: var(--space-lg, 16px); border-left: 1px solid var(--color-border, #333); margin-left: 4px; }
         select, input[type="range"] { font: inherit; }
-        select { padding: 4px; border-radius: 6px; border: 1px solid var(--color-border, #333); background: var(--color-surface-alt, #262626); color: var(--color-text, #eee); }
+        input[type="number"] { font: inherit; width: 80px; }
+        select, input[type="number"] { padding: 4px; border-radius: 6px; border: 1px solid var(--color-border, #333); background: var(--color-surface-alt, #262626); color: var(--color-text, #eee); }
         hr { border: none; border-top: 1px solid var(--color-border, #333); margin: var(--space-md, 12px) 0; }
         .playthrough-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm, 8px); padding: 6px 0; }
         .playthrough-row.is-active span { color: var(--color-primary, #0288d1); font-weight: 600; }
@@ -134,20 +137,26 @@ export class OptionsViewElement extends BaseElement {
   }
 
   private renderDescriptor(descriptor: OptionDescriptor): string {
+    const hint = descriptor.hintKey ? `<div class="option-row-hint">${t(descriptor.hintKey)}</div>` : '';
+    return `${this.renderControlRow(descriptor)}${hint}${this.renderChildren(descriptor)}`;
+  }
+
+  private renderChildren(descriptor: OptionDescriptor): string {
+    if (descriptor.kind !== 'toggle' || !descriptor.children || !descriptor.get()) return '';
+    const children = descriptor.children
+      .filter((child) => child.visibleWhen?.() ?? true)
+      .map((child) => this.renderDescriptor(child))
+      .join('');
+    return children ? `<div class="option-children">${children}</div>` : '';
+  }
+
+  private renderControlRow(descriptor: OptionDescriptor): string {
     if (descriptor.kind === 'toggle') {
-      const children =
-        descriptor.children && descriptor.get()
-          ? descriptor.children
-              .filter((child) => child.visibleWhen?.() ?? true)
-              .map((child) => this.renderDescriptor(child))
-              .join('')
-          : '';
       return `
         <label class="option-row">
           <span>${t(descriptor.labelKey)}</span>
           <input type="checkbox" data-option-key="${descriptor.key}" ${descriptor.get() ? 'checked' : ''}>
         </label>
-        ${children ? `<div class="option-children">${children}</div>` : ''}
       `;
     }
 
@@ -163,12 +172,20 @@ export class OptionsViewElement extends BaseElement {
       `;
     }
 
+    if (descriptor.kind === 'number') {
+      return `
+        <label class="option-row">
+          <span>${t(descriptor.labelKey)}</span>
+          <input type="number" data-option-key="${descriptor.key}" min="${descriptor.min}" step="1" inputmode="numeric" value="${descriptor.get() ?? ''}">
+        </label>
+      `;
+    }
+
     return `
       <div class="option-row">
         <span>${t(descriptor.labelKey)}</span>
         <input type="range" data-option-key="${descriptor.key}" min="${descriptor.min}" max="${descriptor.max}" step="${descriptor.step}" value="${descriptor.get()}">
       </div>
-      ${descriptor.hintKey ? `<div class="option-row-hint">${t(descriptor.hintKey)}</div>` : ''}
     `;
   }
 
@@ -181,6 +198,13 @@ export class OptionsViewElement extends BaseElement {
         el.addEventListener('change', (e) => descriptor.set((e.target as HTMLInputElement).checked));
       } else if (descriptor.kind === 'select') {
         el.addEventListener('change', (e) => descriptor.set((e.target as HTMLSelectElement).value));
+      } else if (descriptor.kind === 'number') {
+        el.addEventListener('change', (e) => {
+          const input = e.target as HTMLInputElement;
+          const raw = input.value.trim();
+          descriptor.set(raw === '' ? null : Number(raw));
+          input.value = String(descriptor.get() ?? '');
+        });
       } else {
         el.addEventListener('input', (e) => descriptor.set(Number((e.target as HTMLInputElement).value)));
       }

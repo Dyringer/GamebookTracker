@@ -2,7 +2,7 @@
   "menu.title": "Your games",
   "menu.neverPlayed": "Never played",
   "menu.today": "Today",
-  "menu.tileStats": "{explored}/{total} explored",
+  "menu.tileStats": "{explored}/{total} explored ({percent}%)",
   "menu.tileOptions": "Game options",
   "menu.newGameTile": "New game",
   "menu.choiceBlank": "📝 Blank game",

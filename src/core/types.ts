@@ -135,6 +135,7 @@ export interface SaveGame {
   layoutMode: LayoutMode;
   physicsConfig: PhysicsConfig;
   combatStatBindings: CombatStatBindings;
+  totalParagraphs?: number;
 }
 
 export interface LegacySaveGameV1 {

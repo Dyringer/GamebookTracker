@@ -1,11 +1,12 @@
 import { BaseElement } from '../../core/base-element';
 import { t } from '../../core/i18n';
-import { nodes, subscribeToDataSetChanges } from '../../core/store/graph-state';
+import { nodes, edges, subscribeToDataSetChanges } from '../../core/store/graph-state';
 import { statsOverlayTrigger, optionsViewTrigger, graphFitViewTrigger, graphFocusNodeTrigger } from '../../core/ui-triggers';
-import { computeExplorationCounters } from './stats';
 import { showToast } from '../shared-ui/toast';
 import { showScreen } from '../../core/screen';
 import { playthroughs, activePlaythroughId, switchActivePlaythrough } from '../../core/store/playthroughs-state';
+import { totalParagraphs } from '../../core/store/game-meta-state';
+import { computeProgress } from '../../core/progress';
 
 export type BackToMenuListener = () => void;
 const backToMenuListeners = new Set<BackToMenuListener>();
@@ -21,10 +22,15 @@ export class TopBarElement extends BaseElement {
     this.watch((onChange) => subscribeToDataSetChanges(nodes, onChange));
     this.watch((onChange) => playthroughs.subscribe(onChange));
     this.watch((onChange) => activePlaythroughId.subscribe(onChange));
+    this.watch((onChange) => totalParagraphs.subscribe(onChange));
   }
 
   protected render(): void {
-    const { explored, unexplored } = computeExplorationCounters(nodes.get());
+    const progress = computeProgress(nodes.get(), edges.get(), totalParagraphs.get());
+    const totalSuffix = progress.hasDeclaredTotal ? `<span class="stat-total">/ ${progress.total} · ${progress.percent}%</span>` : '';
+    const undiscoveredItem = progress.hasDeclaredTotal
+      ? `<span class="stat-item"><span class="dot dot-undiscovered"></span>${t('topbar.undiscovered')} <strong>${progress.undiscovered}</strong></span>`
+      : '';
     const allPlaythroughs = playthroughs.get();
 
     this.shadow.innerHTML = `
@@ -77,6 +83,8 @@ export class TopBarElement extends BaseElement {
         .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
         .dot-explored { background: #9e9e9e; }
         .dot-unexplored { background: #424242; }
+        .dot-undiscovered { border: 1px solid #424242; box-sizing: border-box; }
+        .stat-total { color: #999; }
         .top-bar-right { display: flex; align-items: center; gap: 4px; pointer-events: none; flex-shrink: 0; }
         #search-box {
           display: flex;
@@ -109,8 +117,9 @@ export class TopBarElement extends BaseElement {
             ${allPlaythroughs.map((p) => `<option value="${p.id}" ${p.id === activePlaythroughId.get() ? 'selected' : ''}>${p.name || t('playthroughs.defaultFirstName')}</option>`).join('')}
           </select>
           <button class="stats-overlay-trigger" data-action="open-stats" title="${t('topbar.statsTitle')}">
-            <span class="stat-item"><span class="dot dot-explored"></span>${t('topbar.explored')} <strong>${explored}</strong></span>
-            <span class="stat-item"><span class="dot dot-unexplored"></span>${t('topbar.unexplored')} <strong>${unexplored}</strong></span>
+            <span class="stat-item"><span class="dot dot-explored"></span>${t('topbar.explored')} <strong>${progress.explored}</strong>${totalSuffix}</span>
+            <span class="stat-item"><span class="dot dot-unexplored"></span>${t('topbar.unexplored')} <strong>${progress.unexplored}</strong></span>
+            ${undiscoveredItem}
           </button>
         </div>
         <div class="top-bar-right">

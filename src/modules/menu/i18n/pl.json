@@ -2,7 +2,7 @@
   "menu.title": "Twoje gry",
   "menu.neverPlayed": "Nigdy nie grano",
   "menu.today": "Dziś",
-  "menu.tileStats": "{explored}/{total} przeczytane",
+  "menu.tileStats": "{explored}/{total} przeczytane ({percent}%)",
   "menu.tileOptions": "Opcje gry",
   "menu.newGameTile": "Nowa gra",
   "menu.choiceBlank": "📝 Pusta gra",

@@ -3,7 +3,7 @@ import { uiSettings, setUiSetting } from '../../core/store/ui-state';
 import { combatOptionDescriptors } from '../combat/combat-options';
 
 export function registerPanelOptions(): void {
-  registerOptions('panel', 'options.categoryPanel', [
+  registerOptions('panel', 'options.categoryPanel', 2, [
     {
       key: 'showNote',
       kind: 'toggle',

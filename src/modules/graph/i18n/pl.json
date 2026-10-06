@@ -43,6 +43,8 @@
 
   "stats.title": "Statystyki",
   "stats.close": "Zamknij",
+  "stats.progress": "Postęp",
+  "stats.undiscovered": "Nieodkryte paragrafy",
   "stats.totalParagraphs": "Liczba paragrafów",
   "stats.successEndings": "Wygrane zakończenia",
   "stats.deaths": "Zgony",
@@ -54,6 +56,7 @@
 
   "topbar.explored": "Przeczytane:",
   "topbar.unexplored": "Niezbadane:",
+  "topbar.undiscovered": "Nieodkryte:",
   "topbar.statsTitle": "Pokaż pełne statystyki",
   "topbar.searchPlaceholder": "Szukaj...",
   "topbar.searchBtn": "Szukaj",

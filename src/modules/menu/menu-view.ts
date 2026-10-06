@@ -11,6 +11,7 @@ import {
   switchToGame,
 } from './games';
 import { exportGame, importDataFromFile } from './io';
+import { progressPercent } from '../../core/progress';
 import type { GameRegistryEntry } from '../../core/types';
 
 function formatLastPlayed(timestamp: number | undefined): string {
@@ -91,7 +92,7 @@ export class MenuViewElement extends BaseElement {
         <button class="tile-menu-btn" title="${t('menu.tileOptions')}">⋮</button>
         <div class="game-tile-title">${escapeHtml(entry.title)}</div>
         <div class="game-tile-meta">${formatLastPlayed(entry.lastPlayed)}</div>
-        <div class="game-tile-stats">${t('menu.tileStats', { explored: stats.explored, total: stats.total })}</div>
+        <div class="game-tile-stats">${t('menu.tileStats', { explored: stats.explored, total: stats.total, percent: progressPercent(stats.explored, stats.total) })}</div>
       `;
       tile.addEventListener('click', () => void switchToGame(entry.id));
 

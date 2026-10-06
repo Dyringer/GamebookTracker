@@ -1,6 +1,6 @@
 import type { LegacySaveGameV1, SaveGame } from './types';
 import { edges, nodes, createStartNode, replaceEdges, replaceNodes, setSelectedNodeId, START_NODE_ID } from './store/graph-state';
-import { gameTitle, setGameTitle } from './store/game-meta-state';
+import { gameTitle, setGameTitle, totalParagraphs, setTotalParagraphs } from './store/game-meta-state';
 import { createDefaultPhysicsConfig, createDefaultUiSettings, physicsConfig, layoutMode, uiSettings, resetUiState, mergePhysicsConfig } from './store/ui-state';
 import { playthroughs, activePlaythroughId, replacePlaythroughs, createEmptyPlaythrough } from './store/playthroughs-state';
 import { combatStatBindings, createDefaultCombatStatBindings } from '../modules/combat/combat-state';
@@ -18,6 +18,7 @@ export function buildSaveObject(overrides?: Partial<SaveGame>): SaveGame {
     layoutMode: layoutMode.get(),
     physicsConfig: physicsConfig.get(),
     combatStatBindings: combatStatBindings.get(),
+    totalParagraphs: totalParagraphs.get() ?? undefined,
     ...overrides,
   };
 }
@@ -89,6 +90,7 @@ export function loadGameState(content: SaveGame | LegacySaveGameV1): void {
 
   setSelectedNodeId(null);
   setGameTitle(save.gameTitle || '');
+  setTotalParagraphs(save.totalParagraphs ?? null);
 
   replaceNodes(save.nodes);
   replaceEdges(save.edges);

@@ -6,6 +6,7 @@ import './modules/menu/menu-view';
 import './modules/findings-list/findings-list-view';
 import { BaseElement } from './core/base-element';
 import { registerI18nNamespace, initLanguage, currentLanguage } from './core/i18n';
+import { registerGameMetaOptions } from './core/game-meta-options';
 import { registerGraphOptions } from './modules/graph/graph-options';
 import { registerPanelOptions } from './modules/panel/panel-options';
 import { registerAppShellOptions, initAppShellPreferences } from './core/app-shell';
@@ -50,6 +51,7 @@ registerI18nNamespace('findings-list', { en: findingsListEn, pl: findingsListPl 
 
 registerGraphOptions();
 registerPanelOptions();
+registerGameMetaOptions();
 registerAppShellOptions();
 
 class AppRoot extends BaseElement {

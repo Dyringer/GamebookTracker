@@ -43,6 +43,8 @@
 
   "stats.title": "Statistics",
   "stats.close": "Close",
+  "stats.progress": "Progress",
+  "stats.undiscovered": "Undiscovered paragraphs",
   "stats.totalParagraphs": "Number of paragraphs",
   "stats.successEndings": "Victory endings",
   "stats.deaths": "Deaths",
@@ -54,6 +56,7 @@
 
   "topbar.explored": "Explored:",
   "topbar.unexplored": "Unexplored:",
+  "topbar.undiscovered": "Undiscovered:",
   "topbar.statsTitle": "Show full statistics",
   "topbar.searchPlaceholder": "Search...",
   "topbar.searchBtn": "Search",

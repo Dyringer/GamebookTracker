@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1
+
+### Added
+- Per-game "Total paragraphs in book" setting (Settings → Game). When set,
+  progress is measured against the whole book instead of only discovered
+  paragraphs: the top bar shows explored/total with a percentage, an
+  "Undiscovered" counter; the statistics overlay and the
+  game list tiles show the same progress.
+
 ## 1.0
 
 ### Changed

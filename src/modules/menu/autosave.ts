@@ -1,6 +1,6 @@
 import { t } from '../../core/i18n';
 import { buildSaveObject, loadGameState } from '../../core/save';
-import { gameTitle } from '../../core/store/game-meta-state';
+import { gameTitle, totalParagraphs } from '../../core/store/game-meta-state';
 import { nodes, edges, subscribeToDataSetChanges } from '../../core/store/graph-state';
 import { uiSettings, layoutMode, physicsConfig } from '../../core/store/ui-state';
 import { playthroughs, activePlaythroughId } from '../../core/store/playthroughs-state';
@@ -98,6 +98,7 @@ export function wireAutosave(): void {
   layoutMode.subscribe(trigger);
   physicsConfig.subscribe(trigger);
   gameTitle.subscribe(trigger);
+  totalParagraphs.subscribe(trigger);
   playthroughs.subscribe(trigger);
   activePlaythroughId.subscribe(trigger);
 }

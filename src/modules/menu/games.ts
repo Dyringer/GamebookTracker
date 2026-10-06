@@ -3,6 +3,7 @@ import { storageGet, storageSet, storageDelete } from '../../core/storage/storag
 import { buildFreshSaveObject, loadGameState, migrateSaveIfLegacy } from '../../core/save';
 import { showScreen } from '../../core/screen';
 import { showToast } from '../shared-ui/toast';
+import { computeProgress } from '../../core/progress';
 import type { GameRegistryEntry, GameRegistryStats, LegacySaveGameV1, SaveGame } from '../../core/types';
 
 const GAMES_REGISTRY_KEY = 'gamebook-tracker-games';
@@ -46,10 +47,8 @@ export async function setActiveGameId(id: string): Promise<void> {
 }
 
 function computeStatsFromSave(saveObj: SaveGame): GameRegistryStats {
-  const allNodes = saveObj.nodes || [];
-  const edgesByFrom = new Set(saveObj.edges.map((e) => e.from));
-  const explored = allNodes.filter((n) => n.nodeType !== 'normal' || edgesByFrom.has(n.id)).length;
-  return { total: allNodes.length, explored };
+  const { explored, total } = computeProgress(saveObj.nodes || [], saveObj.edges || [], saveObj.totalParagraphs ?? null);
+  return { total, explored };
 }
 
 async function addGameToRegistry(id: string, title: string, saveObj: SaveGame, stats?: GameRegistryStats): Promise<void> {

@@ -33,7 +33,7 @@ export async function initAppShellPreferences(): Promise<void> {
 }
 
 export function registerAppShellOptions(): void {
-  registerOptions('app-shell', 'options.categoryAppShell', [
+  registerOptions('app-shell', 'options.categoryAppShell', 3, [
     {
       key: 'uiLayoutMode',
       kind: 'select',

@@ -1,6 +1,6 @@
 {
   "name": "gametracker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Gamebook Graph Tracker Mobile — modular TypeScript rewrite",
   "type": "module",
   "private": true,

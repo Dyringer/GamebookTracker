@@ -6,7 +6,7 @@ const isHierarchical = () => layoutMode.get() === 'hierarchical';
 const isManual = () => layoutMode.get() === 'manual';
 
 export function registerGraphOptions(): void {
-  registerOptions('graph', 'options.categoryGraph', [
+  registerOptions('graph', 'options.categoryGraph', 1, [
     {
       key: 'layoutMode',
       kind: 'select',

@@ -1,6 +1,5 @@
 import type { GraphEdge, GraphNode } from '../../core/types';
 import { START_NODE_ID } from '../../core/store/graph-state';
-import { displayStatusForNode } from './graph-actions';
 
 export interface GraphStats {
   totalParagraphs: number;
@@ -53,19 +52,4 @@ export function computeGraphStats(allNodes: GraphNode[], allEdges: GraphEdge[]):
   }).length;
 
   return { totalParagraphs, successCount, deathCount, specialCount, avgOutDegree, maxDepth, unreachableCount, deadEndCount };
-}
-
-export interface ExplorationCounters {
-  explored: number;
-  unexplored: number;
-}
-
-export function computeExplorationCounters(allNodes: GraphNode[]): ExplorationCounters {
-  let unexplored = 0;
-  let explored = 0;
-  allNodes.forEach((node) => {
-    if (displayStatusForNode(node) === 'unexplored') unexplored++;
-    else explored++;
-  });
-  return { explored, unexplored };
 }

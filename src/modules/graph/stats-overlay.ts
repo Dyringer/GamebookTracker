@@ -3,12 +3,14 @@ import type { Unsubscribe } from '../../core/base-element';
 import { t } from '../../core/i18n';
 import { nodes, edges } from '../../core/store/graph-state';
 import { statsOverlayTrigger } from '../../core/ui-triggers';
+import { totalParagraphs } from '../../core/store/game-meta-state';
+import { computeProgress } from '../../core/progress';
 import { computeGraphStats } from './stats';
 
 interface StatRowSpec {
   labelKey: string;
   value: string | number;
-  warningIfPositive: boolean;
+  warningIfPositive?: boolean;
 }
 
 export class StatsOverlayElement extends BaseElement {
@@ -42,17 +44,26 @@ export class StatsOverlayElement extends BaseElement {
       return;
     }
 
-    const stats = computeGraphStats(nodes.get(), edges.get());
+    const allNodes = nodes.get();
+    const allEdges = edges.get();
+    const stats = computeGraphStats(allNodes, allEdges);
+    const progress = computeProgress(allNodes, allEdges, totalParagraphs.get());
     const rows: StatRowSpec[] = [
-      { labelKey: 'stats.totalParagraphs', value: stats.totalParagraphs, warningIfPositive: false },
-      { labelKey: 'stats.successEndings', value: stats.successCount, warningIfPositive: false },
-      { labelKey: 'stats.deaths', value: stats.deathCount, warningIfPositive: false },
-      { labelKey: 'stats.special', value: stats.specialCount, warningIfPositive: false },
-      { labelKey: 'stats.maxDepth', value: stats.maxDepth, warningIfPositive: false },
-      { labelKey: 'stats.avgOutDegree', value: stats.avgOutDegree.toFixed(1), warningIfPositive: false },
+      { labelKey: 'stats.totalParagraphs', value: stats.totalParagraphs },
+      { labelKey: 'stats.successEndings', value: stats.successCount },
+      { labelKey: 'stats.deaths', value: stats.deathCount },
+      { labelKey: 'stats.special', value: stats.specialCount },
+      { labelKey: 'stats.maxDepth', value: stats.maxDepth },
+      { labelKey: 'stats.avgOutDegree', value: stats.avgOutDegree.toFixed(1) },
       { labelKey: 'stats.unreachable', value: stats.unreachableCount, warningIfPositive: true },
       { labelKey: 'stats.deadEnds', value: stats.deadEndCount, warningIfPositive: true },
     ];
+    if (progress.hasDeclaredTotal) {
+      rows.unshift(
+        { labelKey: 'stats.progress', value: `${progress.percent}% (${progress.explored}/${progress.total})` },
+        { labelKey: 'stats.undiscovered', value: progress.undiscovered }
+      );
+    }
 
     this.shadow.innerHTML = `
       <style>
