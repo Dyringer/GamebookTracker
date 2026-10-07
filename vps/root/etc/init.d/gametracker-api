@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+
+name="{{NAME}}-api"
+description="GameTracker save/load API (FastAPI/uvicorn, localhost only)"
+
+directory="/opt/api/{{NAME}}"
+command="/opt/api/{{NAME}}-venv/bin/uvicorn"
+command_args="main:app --host 127.0.0.1 --port {{PORT}}"
+command_user="{{NAME}}:{{NAME}}"
+
+export PYTHONDONTWRITEBYTECODE=1
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/${RC_SVCNAME}.log"
+error_log="/var/log/${RC_SVCNAME}.log"
+
+depend() {
+    need net
+    after firewall
+}

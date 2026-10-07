@@ -8,7 +8,7 @@ const rootDir = import.meta.dirname;
 
 function readVersion(): string {
   try {
-    return readFileSync(resolve(rootDir, 'VERSION'), 'utf-8').trim();
+    return readFileSync(resolve(rootDir, '..', 'VERSION'), 'utf-8').trim();
   } catch {
     return '0.0';
   }

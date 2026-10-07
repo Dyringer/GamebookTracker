@@ -1,5 +1,6 @@
-node_modules/
-dist/
+application/node_modules/
+application/dist/
+__pycache__/
 
 .claude
 ARCHITECTURE.md

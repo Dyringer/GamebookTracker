@@ -1,0 +1,3 @@
+# <source relative to vps/>         <path on the VPS>
+# Run application/build.sh before deploying.
+../application/dist/game_tracker.html   opt/www/gametracker/game_tracker.html
